@@ -1,13 +1,20 @@
-import { createFileRoute, Link, notFound } from "@tanstack/react-router";
-import { SERVICES, findService, type Service } from "@/lib/services-data";
-import { PROJECTS } from "@/lib/projects-data";
+import { createFileRoute, Link, notFound, redirect } from "@tanstack/react-router";
+import { ArrowRight, Check, ShieldCheck } from "lucide-react";
+import { SERVICES, LEGACY_SERVICE_REDIRECTS, findService, type Service } from "@/lib/services-data";
 import { getServiceExtras } from "@/lib/service-extras";
+import { BRAND } from "@/lib/gtm-data";
 import { PageHeader, SectionShell } from "@/components/section/section-bits";
 import { Breadcrumbs } from "@/components/doc/breadcrumbs";
-import { useScrollReveal } from "@/hooks/use-scroll-reveal";
 
 export const Route = createFileRoute("/services/$slug")({
   loader: ({ params }): Service => {
+    const legacyTarget = LEGACY_SERVICE_REDIRECTS[params.slug];
+    if (legacyTarget) {
+      if (legacyTarget.startsWith("/")) {
+        throw redirect({ to: legacyTarget as "/services" });
+      }
+      throw redirect({ to: "/services/$slug", params: { slug: legacyTarget } });
+    }
     const svc = findService(params.slug);
     if (!svc) throw notFound();
     return svc;
@@ -15,16 +22,32 @@ export const Route = createFileRoute("/services/$slug")({
   head: ({ loaderData }) => ({
     meta: loaderData
       ? [
-          { title: `${loaderData.name} — Services — Vaerox` },
+          { title: `${loaderData.name} (${loaderData.code}) — VÆRØX` },
           { name: "description", content: loaderData.overview },
-          { property: "og:title", content: `${loaderData.name} — Vaerox` },
+          { property: "og:title", content: `${loaderData.name} — VÆRØX` },
           { property: "og:description", content: loaderData.tagline },
+          { property: "og:url", content: `${BRAND.domain}/services/${loaderData.slug}` },
         ]
+      : [],
+    links: loaderData
+      ? [{ rel: "canonical", href: `${BRAND.domain}/services/${loaderData.slug}` }]
       : [],
   }),
   notFoundComponent: () => (
     <SectionShell>
-      <div className="pt-24 text-label text-text-3">Service not found.</div>
+      <div className="pt-20">
+        <div className="text-overline text-signal">404</div>
+        <h1 className="mt-2 text-heading-xl text-text-1">Service not found</h1>
+        <p className="mt-2 text-body-s text-text-2">
+          That service identifier does not match one of VÆRØX&apos;s five core GTM offerings.
+        </p>
+        <Link
+          to="/services"
+          className="mt-6 inline-flex items-center gap-2 px-4 py-2.5 rounded-sm bg-signal text-signal-ink text-button"
+        >
+          View all 5 GTM services →
+        </Link>
+      </div>
     </SectionShell>
   ),
   component: ServiceDetail,
@@ -33,20 +56,17 @@ export const Route = createFileRoute("/services/$slug")({
 function Block({ heading, children }: { heading: string; children: React.ReactNode }) {
   return (
     <section>
-      <h2 className="text-overline text-text-3 mb-3">{heading}</h2>
+      <h2 className="text-overline text-signal mb-3">{heading}</h2>
       {children}
     </section>
   );
 }
 
-function Bulleted({ items, prefix }: { items: string[]; prefix: string }) {
+function NumberedList({ items, prefix }: { items: string[]; prefix: string }) {
   return (
-    <ul className="hairline bg-canvas">
-      {items.map((it, i, arr) => (
-        <li
-          key={i}
-          className={`px-4 py-3 grid grid-cols-[28px_1fr] gap-3 items-start ${i < arr.length - 1 ? "hairline-b" : ""}`}
-        >
+    <ul className="hairline bg-canvas divide-y divide-line-1">
+      {items.map((it, i) => (
+        <li key={it} className="px-4 py-3.5 grid grid-cols-[48px_1fr] gap-3 items-start">
           <span className="text-metadata text-text-3 pt-0.5">
             {prefix}-{String(i + 1).padStart(2, "0")}
           </span>
@@ -59,9 +79,8 @@ function Bulleted({ items, prefix }: { items: string[]; prefix: string }) {
 
 function ServiceDetail() {
   const s = Route.useLoaderData() as Service;
-  const projects = PROJECTS.filter((p) => s.relatedProjects.includes(p.slug));
   const ex = getServiceExtras(s.slug);
-  const sectionRef = useScrollReveal();
+  const currentIdx = SERVICES.findIndex((x) => x.slug === s.slug);
 
   return (
     <SectionShell>
@@ -78,131 +97,178 @@ function ServiceDetail() {
         title={s.name}
         summary={s.overview}
         meta={[
-          { label: "Code", value: s.code },
-          { label: "Projects", value: s.relatedProjects.length.toString().padStart(2, "0") },
-          { label: "Stack", value: s.technologies.length.toString().padStart(2, "0") },
-          { label: "Timeline", value: ex.typicalTimeline.split(".")[0] },
+          { label: "Offer Code", value: s.code },
+          { label: "Focus", value: s.tagline.split(".").at(0) ?? s.tagline },
+          {
+            label: "Capabilities",
+            value: `${s.capabilities.length.toString().padStart(2, "0")} items`,
+          },
+          { label: "Contact", value: BRAND.email },
         ]}
       />
 
-      <div
-        ref={sectionRef}
-        className="grid grid-cols-1 lg:grid-cols-[1fr_320px] gap-px bg-line-1 hairline"
-      >
-        <div className="bg-canvas p-6 space-y-8">
-          <Block heading="Approach">
-            <p className="text-body-m text-text-2 max-w-[640px]">{s.approach}</p>
+      <div className="grid grid-cols-1 lg:grid-cols-[1fr_340px] gap-px bg-line-1 hairline">
+        <div className="bg-canvas p-6 md:p-8 space-y-10">
+          <Block heading="How VÆRØX Approaches This">
+            <p className="text-body-m text-text-1 max-w-[660px]">{s.approach}</p>
           </Block>
 
-          <Block heading="Problems solved">
-            <Bulleted items={ex.problemsSolved} prefix="PS" />
+          <Block heading="Core Capabilities">
+            <ul className="grid grid-cols-1 sm:grid-cols-2 gap-px bg-line-1 hairline">
+              {s.capabilities.map((cap) => (
+                <li key={cap} className="bg-canvas px-4 py-3.5 flex items-start gap-2.5">
+                  <Check className="w-4 h-4 text-signal shrink-0 mt-0.5" aria-hidden="true" />
+                  <span className="text-body-s text-text-1">{cap}</span>
+                </li>
+              ))}
+            </ul>
           </Block>
 
-          <Block heading="Ideal clients">
-            <Bulleted items={ex.idealClients} prefix="IC" />
+          <Block heading="Problems This Solves">
+            <NumberedList items={ex.problemsSolved} prefix="PS" />
           </Block>
 
-          <Block heading="Deliverables">
-            <Bulleted items={ex.deliverables} prefix="DL" />
+          <Block heading="Who This Is Built For">
+            <NumberedList items={ex.idealClients} prefix="IC" />
           </Block>
 
-          <Block heading="Implementation examples">
-            <ul className="hairline bg-canvas">
-              {s.examples.map((exi, i, arr) => (
-                <li
-                  key={exi}
-                  className={`px-4 py-3 text-body-s text-text-2 ${i < arr.length - 1 ? "hairline-b" : ""}`}
-                >
+          <Block heading="Concrete Deliverables">
+            <NumberedList items={ex.deliverables} prefix="DL" />
+          </Block>
+
+          <Block heading="Safety, Provenance & Handover">
+            <div className="hairline bg-signal-dim border-signal-border p-5 space-y-3">
+              <div className="flex items-center gap-2 text-overline text-signal">
+                <ShieldCheck className="w-4 h-4" aria-hidden="true" />
+                <span>Engineering Guardrails</span>
+              </div>
+              <ul className="space-y-2">
+                {ex.safetyAndHandover.map((item) => (
+                  <li key={item} className="flex items-start gap-2.5 text-body-s text-text-1">
+                    <span className="mt-2 h-1.5 w-1.5 rounded-full bg-signal shrink-0" />
+                    <span>{item}</span>
+                  </li>
+                ))}
+              </ul>
+            </div>
+          </Block>
+
+          <Block heading="Example Workflows">
+            <ul className="hairline bg-canvas divide-y divide-line-1">
+              {s.examples.map((exi) => (
+                <li key={exi} className="px-4 py-3.5 text-body-s text-text-2">
                   {exi}
                 </li>
               ))}
             </ul>
           </Block>
 
-          {projects.length > 0 && (
-            <Block heading="Related projects">
-              <ul className="hairline bg-canvas">
-                {projects.map((p, i, arr) => (
-                  <li key={p.slug} className={i < arr.length - 1 ? "hairline-b" : ""}>
-                    <Link
-                      to="/projects/$slug"
-                      params={{ slug: p.slug }}
-                      className="group card-hover hover:card-hover-on grid grid-cols-[1fr_120px] gap-4 px-4 py-3 items-baseline"
-                    >
-                      <div>
-                        <div className="font-display text-body-m text-text-1">{p.name}</div>
-                        <div className="mt-1 text-caption text-text-3">{p.description}</div>
-                      </div>
-                      <span className="text-right text-overline text-text-3 group-hover:text-text-1 transition-micro">
-                        {p.stage} →
-                      </span>
-                    </Link>
-                  </li>
+          {ex.faqs.length > 0 && (
+            <Block heading="Service Questions">
+              <dl className="hairline bg-canvas divide-y divide-line-1">
+                {ex.faqs.map((f) => (
+                  <div
+                    key={f.q}
+                    className="grid grid-cols-1 md:grid-cols-[240px_1fr] gap-4 px-4 py-4"
+                  >
+                    <dt className="text-body-s font-medium text-text-1">{f.q}</dt>
+                    <dd className="text-body-s text-text-2">{f.a}</dd>
+                  </div>
                 ))}
-              </ul>
+              </dl>
             </Block>
           )}
-
-          <Block heading="Frequently asked">
-            <dl className="hairline bg-canvas">
-              {ex.faqs.map((f, i, arr) => (
-                <div
-                  key={f.q}
-                  className={`grid grid-cols-1 md:grid-cols-[240px_1fr] gap-4 px-4 py-4 ${i < arr.length - 1 ? "hairline-b" : ""}`}
-                >
-                  <dt className="font-display text-body-s text-text-1 tracking-[-0.005em]">
-                    {f.q}
-                  </dt>
-                  <dd className="text-body-s text-text-2">{f.a}</dd>
-                </div>
-              ))}
-            </dl>
-          </Block>
         </div>
 
-        <aside className="bg-canvas p-6 space-y-6">
-          <div>
-            <div className="text-overline text-text-3 opacity-70">Typical timeline</div>
-            <p className="mt-2 text-caption text-text-2">{ex.typicalTimeline}</p>
+        {/* Right Sidebar CTA & Stack */}
+        <aside className="bg-surface/40 p-6 space-y-8">
+          <div className="hairline bg-canvas p-5">
+            <div className="text-overline text-signal">Start Here</div>
+            <h3 className="mt-2 text-heading-s text-text-1">{s.ctaLabel}</h3>
+            <p className="mt-2 text-caption text-text-2">
+              Share your current stack and where prospecting or RevOps is slowing down.
+            </p>
+            <Link
+              to="/contact"
+              search={{ offer: s.slug }}
+              className="mt-4 w-full inline-flex items-center justify-center gap-2 px-4 py-3 rounded-sm bg-signal text-signal-ink hover:bg-signal-hover text-button transition-micro"
+            >
+              <span>{s.ctaLabel}</span>
+              <ArrowRight className="w-4 h-4" aria-hidden="true" />
+            </Link>
           </div>
+
+          <div>
+            <div className="text-overline text-text-3">Engagement Scope</div>
+            <p className="mt-2 text-body-s text-text-2">{ex.typicalScope}</p>
+          </div>
+
           <div className="hairline-t pt-6">
-            <div className="text-overline text-text-3 opacity-70">Technologies</div>
-            <div className="mt-3 flex flex-col gap-1.5">
+            <div className="text-overline text-text-3">Compatible Stack</div>
+            <div className="mt-3 flex flex-wrap gap-1.5">
               {s.technologies.map((t) => (
-                <span key={t} className="text-label text-text-1 tabular">
+                <span
+                  key={t}
+                  className="px-2.5 py-1 rounded-sm hairline bg-canvas font-mono text-caption text-text-1"
+                >
                   {t}
                 </span>
               ))}
             </div>
           </div>
-          <div className="hairline-t pt-6">
-            <div className="text-overline text-text-3 opacity-70">Talk to VÆRØX</div>
-            <a
-              href="/contact"
-              className="mt-3 block text-code text-text-1 underline decoration-line-3 underline-offset-4 hover:decoration-text-2"
+
+          <div className="hairline-t pt-6 space-y-2.5">
+            <div className="text-overline text-text-3">Related Pages</div>
+            <Link
+              to="/process"
+              className="block text-body-s text-text-2 hover:text-signal transition-micro"
             >
-              Start a conversation →
-            </a>
-            <a
-              href="/work"
-              className="mt-2 block text-label text-text-2 hover:text-text-1 transition-micro"
+              How engagements run →
+            </Link>
+            <Link
+              to="/work"
+              className="block text-body-s text-text-2 hover:text-signal transition-micro"
             >
-              See what we build →
+              Inspect Autonomous GTM Engine →
+            </Link>
+            <a
+              href={`mailto:${BRAND.email}?subject=${encodeURIComponent(`${s.code}: ${s.name}`)}`}
+              className="block font-mono text-caption text-text-2 hover:text-text-1"
+            >
+              {BRAND.email} →
             </a>
           </div>
         </aside>
       </div>
 
-      <div className="hairline-t mt-16 pt-8 flex items-center justify-between">
-        <Link
-          to="/services"
-          className="text-label text-text-3 uppercase tracking-[0.14em] hover:text-text-1 transition-micro"
-        >
-          ← All services
+      {/* Prev / Next Services Strip */}
+      <div className="hairline-t mt-14 pt-8 flex flex-wrap items-center justify-between gap-4">
+        <Link to="/services" className="text-button text-text-2 hover:text-text-1 transition-micro">
+          ← All 5 GTM services
         </Link>
-        <span className="text-metadata text-text-3">
-          {SERVICES.findIndex((x) => x.slug === s.slug) + 1} / {SERVICES.length}
-        </span>
+        <div className="flex items-center gap-4">
+          {currentIdx > 0 && (
+            <Link
+              to="/services/$slug"
+              params={{ slug: SERVICES[currentIdx - 1].slug }}
+              className="text-caption font-mono text-text-2 hover:text-signal"
+            >
+              ← {SERVICES[currentIdx - 1].code}
+            </Link>
+          )}
+          <span className="text-metadata text-text-3">
+            {currentIdx + 1} / {SERVICES.length}
+          </span>
+          {currentIdx < SERVICES.length - 1 && (
+            <Link
+              to="/services/$slug"
+              params={{ slug: SERVICES[currentIdx + 1].slug }}
+              className="text-caption font-mono text-text-2 hover:text-signal"
+            >
+              {SERVICES[currentIdx + 1].code} →
+            </Link>
+          )}
+        </div>
       </div>
     </SectionShell>
   );

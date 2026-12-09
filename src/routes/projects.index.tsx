@@ -14,12 +14,12 @@ const FILTERS: (ProjectStage | "All")[] = [
 export const Route = createFileRoute("/projects/")({
   head: () => ({
     meta: [
-      { title: "Projects — Vaerox" },
+      { title: "Projects — VÆRØX" },
       {
         name: "description",
         content: "Engineering projects — architecture, stack, timeline, outcomes.",
       },
-      { property: "og:title", content: "Projects — Vaerox" },
+      { property: "og:title", content: "Projects — VÆRØX" },
       {
         property: "og:description",
         content: "Engineering projects — architecture, stack, timeline, outcomes.",

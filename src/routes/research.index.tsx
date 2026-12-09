@@ -19,12 +19,12 @@ const FILTERS: (ResearchCategory | "All")[] = [
 export const Route = createFileRoute("/research/")({
   head: () => ({
     meta: [
-      { title: "Research — Vaerox" },
+      { title: "Research — VÆRØX" },
       {
         name: "description",
         content: "Publication archive — papers, preprints, working drafts, and dataset assets.",
       },
-      { property: "og:title", content: "Research — Vaerox" },
+      { property: "og:title", content: "Research — VÆRØX" },
       {
         property: "og:description",
         content: "Publication archive — papers, preprints, working drafts, and dataset assets.",

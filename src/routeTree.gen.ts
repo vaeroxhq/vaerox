@@ -9,11 +9,13 @@
 // Additionally, you should also exclude this file from your linter and/or formatter to prevent it from being checked or modified.
 
 import { Route as rootRouteImport } from './routes/__root'
+import { Route as WorkRouteImport } from './routes/work'
 import { Route as TechnologiesRouteImport } from './routes/technologies'
 import { Route as ServicesRouteImport } from './routes/services'
 import { Route as SearchRouteImport } from './routes/search'
 import { Route as ResearchRouteImport } from './routes/research'
 import { Route as ProjectsRouteImport } from './routes/projects'
+import { Route as ProcessRouteImport } from './routes/process'
 import { Route as JournalRouteImport } from './routes/journal'
 import { Route as GraphRouteImport } from './routes/graph'
 import { Route as EngineeringRouteImport } from './routes/engineering'
@@ -39,6 +41,11 @@ import { Route as ResearchAssetsIndexRouteImport } from './routes/research.asset
 import { Route as ResearchAssetsAssetRouteImport } from './routes/research.assets.$asset'
 import { Route as ArchitectureDiagramsSlugRouteImport } from './routes/architecture.diagrams.$slug'
 
+const WorkRoute = WorkRouteImport.update({
+  id: '/work',
+  path: '/work',
+  getParentRoute: () => rootRouteImport,
+} as any)
 const TechnologiesRoute = TechnologiesRouteImport.update({
   id: '/technologies',
   path: '/technologies',
@@ -62,6 +69,11 @@ const ResearchRoute = ResearchRouteImport.update({
 const ProjectsRoute = ProjectsRouteImport.update({
   id: '/projects',
   path: '/projects',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const ProcessRoute = ProcessRouteImport.update({
+  id: '/process',
+  path: '/process',
   getParentRoute: () => rootRouteImport,
 } as any)
 const JournalRoute = JournalRouteImport.update({
@@ -195,11 +207,13 @@ export interface FileRoutesByFullPath {
   '/engineering': typeof EngineeringRoute
   '/graph': typeof GraphRoute
   '/journal': typeof JournalRouteWithChildren
+  '/process': typeof ProcessRoute
   '/projects': typeof ProjectsRouteWithChildren
   '/research': typeof ResearchRouteWithChildren
   '/search': typeof SearchRoute
   '/services': typeof ServicesRouteWithChildren
   '/technologies': typeof TechnologiesRoute
+  '/work': typeof WorkRoute
   '/api/$slug': typeof ApiSlugRoute
   '/architecture/$adr': typeof ArchitectureAdrRoute
   '/benchmarks/$slug': typeof BenchmarksSlugRoute
@@ -224,8 +238,10 @@ export interface FileRoutesByTo {
   '/engineering': typeof EngineeringRoute
   '/graph': typeof GraphRoute
   '/journal': typeof JournalRouteWithChildren
+  '/process': typeof ProcessRoute
   '/search': typeof SearchRoute
   '/technologies': typeof TechnologiesRoute
+  '/work': typeof WorkRoute
   '/api/$slug': typeof ApiSlugRoute
   '/architecture/$adr': typeof ArchitectureAdrRoute
   '/benchmarks/$slug': typeof BenchmarksSlugRoute
@@ -253,11 +269,13 @@ export interface FileRoutesById {
   '/engineering': typeof EngineeringRoute
   '/graph': typeof GraphRoute
   '/journal': typeof JournalRouteWithChildren
+  '/process': typeof ProcessRoute
   '/projects': typeof ProjectsRouteWithChildren
   '/research': typeof ResearchRouteWithChildren
   '/search': typeof SearchRoute
   '/services': typeof ServicesRouteWithChildren
   '/technologies': typeof TechnologiesRoute
+  '/work': typeof WorkRoute
   '/api/$slug': typeof ApiSlugRoute
   '/architecture/$adr': typeof ArchitectureAdrRoute
   '/benchmarks/$slug': typeof BenchmarksSlugRoute
@@ -286,11 +304,13 @@ export interface FileRouteTypes {
     | '/engineering'
     | '/graph'
     | '/journal'
+    | '/process'
     | '/projects'
     | '/research'
     | '/search'
     | '/services'
     | '/technologies'
+    | '/work'
     | '/api/$slug'
     | '/architecture/$adr'
     | '/benchmarks/$slug'
@@ -315,8 +335,10 @@ export interface FileRouteTypes {
     | '/engineering'
     | '/graph'
     | '/journal'
+    | '/process'
     | '/search'
     | '/technologies'
+    | '/work'
     | '/api/$slug'
     | '/architecture/$adr'
     | '/benchmarks/$slug'
@@ -343,11 +365,13 @@ export interface FileRouteTypes {
     | '/engineering'
     | '/graph'
     | '/journal'
+    | '/process'
     | '/projects'
     | '/research'
     | '/search'
     | '/services'
     | '/technologies'
+    | '/work'
     | '/api/$slug'
     | '/architecture/$adr'
     | '/benchmarks/$slug'
@@ -375,17 +399,26 @@ export interface RootRouteChildren {
   EngineeringRoute: typeof EngineeringRoute
   GraphRoute: typeof GraphRoute
   JournalRoute: typeof JournalRouteWithChildren
+  ProcessRoute: typeof ProcessRoute
   ProjectsRoute: typeof ProjectsRouteWithChildren
   ResearchRoute: typeof ResearchRouteWithChildren
   SearchRoute: typeof SearchRoute
   ServicesRoute: typeof ServicesRouteWithChildren
   TechnologiesRoute: typeof TechnologiesRoute
+  WorkRoute: typeof WorkRoute
   ApiSlugRoute: typeof ApiSlugRoute
   ApiIndexRoute: typeof ApiIndexRoute
 }
 
 declare module '@tanstack/react-router' {
   interface FileRoutesByPath {
+    '/work': {
+      id: '/work'
+      path: '/work'
+      fullPath: '/work'
+      preLoaderRoute: typeof WorkRouteImport
+      parentRoute: typeof rootRouteImport
+    }
     '/technologies': {
       id: '/technologies'
       path: '/technologies'
@@ -419,6 +452,13 @@ declare module '@tanstack/react-router' {
       path: '/projects'
       fullPath: '/projects'
       preLoaderRoute: typeof ProjectsRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/process': {
+      id: '/process'
+      path: '/process'
+      fullPath: '/process'
+      preLoaderRoute: typeof ProcessRouteImport
       parentRoute: typeof rootRouteImport
     }
     '/journal': {
@@ -688,11 +728,13 @@ const rootRouteChildren: RootRouteChildren = {
   EngineeringRoute: EngineeringRoute,
   GraphRoute: GraphRoute,
   JournalRoute: JournalRouteWithChildren,
+  ProcessRoute: ProcessRoute,
   ProjectsRoute: ProjectsRouteWithChildren,
   ResearchRoute: ResearchRouteWithChildren,
   SearchRoute: SearchRoute,
   ServicesRoute: ServicesRouteWithChildren,
   TechnologiesRoute: TechnologiesRoute,
+  WorkRoute: WorkRoute,
   ApiSlugRoute: ApiSlugRoute,
   ApiIndexRoute: ApiIndexRoute,
 }

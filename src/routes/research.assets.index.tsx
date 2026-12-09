@@ -15,17 +15,17 @@ const FILTERS: (DatasetCategory | "All")[] = ["All", ...DATASET_CATEGORIES];
 export const Route = createFileRoute("/research/assets/")({
   head: () => ({
     meta: [
-      { title: "Research Assets — Vaerox" },
+      { title: "Research Assets — VÆRØX" },
       {
         name: "description",
         content:
           "Canonical registry of research assets — datasets, evaluation corpora, annotation pipelines, and benchmark resources across medical, agricultural, industrial, remote sensing, and computer vision domains.",
       },
-      { property: "og:title", content: "Research Assets — Vaerox" },
+      { property: "og:title", content: "Research Assets — VÆRØX" },
       {
         property: "og:description",
         content:
-          "Datasets, evaluation corpora, annotation pipelines, and benchmark resources maintained by the Vaerox Engineering Lab.",
+          "Datasets, evaluation corpora, annotation pipelines, and benchmark resources maintained by the VÆRØX Engineering Lab.",
       },
     ],
   }),

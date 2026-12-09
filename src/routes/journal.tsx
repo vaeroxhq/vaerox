@@ -17,17 +17,17 @@ const FILTERS: (JournalCategory | "All")[] = [
 export const Route = createFileRoute("/journal")({
   head: () => ({
     meta: [
-      { title: "Journal — Vaerox" },
+      { title: "Journal — VÆRØX" },
       {
         name: "description",
         content:
-          "Chronological engineering feed — architecture notes, design decisions, evaluations, and development logs from Vaerox.",
+          "Chronological engineering feed — architecture notes, design decisions, evaluations, and development logs from VÆRØX.",
       },
-      { property: "og:title", content: "Journal — Vaerox" },
+      { property: "og:title", content: "Journal — VÆRØX" },
       {
         property: "og:description",
         content:
-          "Chronological engineering feed — architecture notes, design decisions, evaluations, and development logs from Vaerox.",
+          "Chronological engineering feed — architecture notes, design decisions, evaluations, and development logs from VÆRØX.",
       },
     ],
   }),

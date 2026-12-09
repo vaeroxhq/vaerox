@@ -7,8 +7,8 @@ import { allEntities, KIND_LABEL, type Entity, type EntityKind } from "@/lib/gra
 export const Route = createFileRoute("/search")({
   head: () => ({
     meta: [
-      { title: "Search — Vaerox" },
-      { name: "description", content: "Universal search across every documented Vaerox entity." },
+      { title: "Search — VÆRØX" },
+      { name: "description", content: "Universal search across every documented VÆRØX entity." },
     ],
   }),
   component: SearchPage,
@@ -128,7 +128,7 @@ function SearchPage() {
 
   return (
     <SectionShell>
-      <Breadcrumbs items={[{ label: "Vaerox", to: "/" }, { label: "Search" }]} />
+      <Breadcrumbs items={[{ label: "VÆRØX", to: "/" }, { label: "Search" }]} />
       <PageHeader
         section="§ · Search"
         title="Universal search."

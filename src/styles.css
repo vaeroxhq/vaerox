@@ -5,13 +5,11 @@
 @custom-variant dark (&:is(.dark *), &:where(.dark, .dark *));
 
 /* ─────────────────────────────────────────────────────────────
- * VÆRØX Design System — Phase 1: Token & Type Foundation
- * Layer order: PRIMITIVE → SEMANTIC → COMPONENT.
- * Components never read primitives directly.
- * Dark is canonical. Light is exact parity.
+ * VÆRØX Design System — GTM Systems Engineering Studio
+ * Dark-first graphite & off-white system with restrained signal-lime accent.
+ * Light theme maintains equal contrast and visual precision.
  * ───────────────────────────────────────────────────────────── */
 
-/* ── PRIMITIVE (Removed in Phase 1 for semantic OKLCH migration) ── */
 :root {
   /* Space (4px baseline) */
   --vx-space-0: 0;
@@ -32,14 +30,46 @@
   --vx-radius-0: 0;
   --vx-radius-1: 2px;
   --vx-radius-2: 4px;
+  --vx-radius-3: 6px;
   --vx-radius-pill: 999px;
 
   /* Motion */
-  --vx-dur-micro: 80ms;
-  --vx-dur-ui: 160ms;
-  --vx-dur-layout: 240ms;
-  --vx-dur-route: 400ms;
+  --vx-motion-instant: 0ms;
+  --vx-motion-fast: 100ms;
+  --vx-motion-normal: 180ms;
+  --vx-motion-slow: 300ms;
+
+  --vx-dur-micro: var(--vx-motion-fast);
+  --vx-dur-ui: var(--vx-motion-normal);
+  --vx-dur-layout: var(--vx-motion-slow);
+  --vx-dur-route: 360ms;
+
+  --vx-motion-hero-entrance: 480ms;
+  --vx-motion-scroll-reveal: 380ms;
+  --vx-motion-modal-entrance: 180ms;
+  --vx-motion-menu-slide: 220ms;
+  --vx-motion-card-hover: 180ms;
+  --vx-motion-button-press: 120ms;
+  --vx-motion-logo-hover: 180ms;
+  --vx-motion-reveal-child: 320ms;
+  --vx-motion-link-hover: 140ms;
+  --vx-motion-underline-grow: 200ms;
+  --vx-motion-float-subtle: 8s;
+  --vx-motion-skeleton: 1.5s;
+
+  /* Stagger Delays */
+  --vx-delay-stagger-1: 0ms;
+  --vx-delay-stagger-2: 50ms;
+  --vx-delay-stagger-3: 100ms;
+  --vx-delay-stagger-4: 150ms;
+  --vx-delay-stagger-5: 200ms;
+  --vx-delay-stagger-6: 250ms;
+
+  /* Easing */
   --vx-ease-standard: cubic-bezier(0.2, 0.6, 0.2, 1);
+  --vx-ease-emphasized: cubic-bezier(0.3, 0, 0.1, 1);
+  --vx-ease-decelerate: cubic-bezier(0, 0, 0.2, 1);
+  --vx-ease-accelerate: cubic-bezier(0.3, 0, 1, 1);
 
   /* Type */
   --vx-font-sans:
@@ -47,173 +77,70 @@
     sans-serif;
   --vx-font-mono: "IBM Plex Mono", ui-monospace, "SF Mono", Menlo, Consolas, monospace;
 
-  --vx-text-xs: 11px;
-  --vx-text-sm: 13px;
-  --vx-text-md: 15px;
-  --vx-text-lg: 17px;
+  --vx-text-xs: 12px;
+  --vx-text-sm: 13.5px;
+  --vx-text-md: 15.5px;
+  --vx-text-lg: 17.5px;
   --vx-text-xl: 20px;
   --vx-text-2xl: 24px;
   --vx-text-3xl: 32px;
   --vx-text-4xl: 44px;
-  --vx-text-display: 64px;
+  --vx-text-display: 60px;
 
-  --vx-leading-tight: 1.1;
+  --vx-leading-tight: 1.08;
   --vx-leading-ui: 1.45;
   --vx-leading-prose: 1.65;
 
-  --vx-tracking-tight: -0.015em;
-  --vx-tracking-display: -0.025em;
+  --vx-tracking-tight: -0.02em;
+  --vx-tracking-display: -0.03em;
   --vx-tracking-wide: 0.02em;
 
-  /* Widths — Controlled Adaptive Container System
-   * STRATEGY: Desktop resolutions (1366–3440px) maintain 95–99% visual consistency
-   * NOT fluid. Intentional breakpoints with stable maximum widths.
-   * 
-   * 1366–1599px (Laptop): 90vw clamped to 1280px max
-   * 1600–2560px (Desktop): Stays at 1280px max (hits ceiling early, intentional)
-   * 2560+px (Ultra-wide): Remains at 1280px max (stable, intentional)
-   * 
-   * All resolutions feel like perfectly scaled Screenshot A (2560×1600).
-   * No content stretch. No line break shifts. Consistent visual hierarchy.
-   */
+  /* Widths */
   --vx-width-prose: 720px;
   --vx-width-docs: 960px;
-  --vx-width-shell: 1280px;
-  --vx-width-adaptive: clamp(1024px, 90vw, 1280px);
+  --vx-width-shell: 1240px;
+  --vx-width-adaptive: min(1240px, 100%);
 
-  /* Typography scaling — MINIMAL, INTENTIONAL
-   * STRATEGY: Typography should scale very subtly across desktop (1366–3440px).
-   * Screenshot A (2560px) must look nearly identical at 1366px and 1920px.
-   * Using conservative vw% values ensures minimal scaling.
-   * 
-   * Math: At 1366px: base + small scaling | At 1920px: base + larger scaling
-   * At 2560px+: Reaches max, locks stable (no further growth)
-   * 
-   * Visual Impact:
-   * Display: 1366px=61px | 1920px=75px | 2560px=76px (15px variance, not 28px)
-   * This preserves visual hierarchy perfectly across all desktop resolutions.
-   */
-  --vx-text-display-adaptive: clamp(56px, 1.75vw, 76px);
-  --vx-text-3xl-adaptive: clamp(36px, 1.35vw, 48px);
-  --vx-text-2xl-adaptive: clamp(28px, 1.15vw, 38px);
-  --vx-text-xl-adaptive: clamp(22px, 0.95vw, 30px);
-  --vx-text-lg-adaptive: clamp(18px, 0.8vw, 24px);
-  --vx-text-md-adaptive: clamp(15px, 0.7vw, 19px);
-  --vx-text-sm-adaptive: clamp(13px, 0.6vw, 17px);
-  --vx-text-xs-adaptive: clamp(11px, 0.55vw, 15px);
+  /* Adaptive Typography */
+  --vx-text-display-adaptive: clamp(34px, 4.1vw, 60px);
+  --vx-text-4xl-adaptive: clamp(28px, 3vw, 44px);
+  --vx-text-3xl-adaptive: clamp(24px, 2.2vw, 34px);
+  --vx-text-2xl-adaptive: clamp(20px, 1.6vw, 26px);
+  --vx-text-xl-adaptive: clamp(18px, 1.25vw, 22px);
+  --vx-text-lg-adaptive: clamp(16px, 1.05vw, 19px);
+  --vx-text-md-adaptive: clamp(15px, 0.95vw, 16.5px);
+  --vx-text-sm-adaptive: clamp(13.5px, 0.85vw, 14.5px);
+  --vx-text-xs-adaptive: 12px;
 
-  /* ───────────────────────────────────────────────────────────
-   * BREAKPOINT TOKENS — Centralized responsive system
-   * These are used in all media queries for consistency
-   * ─────────────────────────────────────────────────────────── */
-  --vx-bp-mobile: 767px; /* max-width: 767px */
-  --vx-bp-tablet: 768px; /* min-width: 768px */
-  --vx-bp-tablet-max: 1279px; /* max-width: 1279px */
-  --vx-bp-desktop: 1280px; /* min-width: 1280px */
-  --vx-bp-desktop-lg: 1600px; /* min-width: 1600px (container hits max) */
-  --vx-bp-desktop-xl: 1920px; /* min-width: 1920px */
-  --vx-bp-desktop-2k: 2560px; /* min-width: 2560px (4K) */
-  --vx-bp-desktop-ultra: 3440px; /* min-width: 3440px (ultra-wide) */
-
-  /* ───────────────────────────────────────────────────────────
-   * CONTAINER BREAKPOINTS — Define container width at each breakpoint
-   * Used by w-adaptive, w-shell, w-prose, etc.
-   * ─────────────────────────────────────────────────────────── */
-  --vx-container-mobile: calc(100% - 2rem); /* <768px: 100% - gutters */
-  --vx-container-tablet: calc(100% - 2rem); /* 768–1279px: 100% - gutters */
-  --vx-container-desktop: clamp(1024px, 90vw, 1280px); /* 1280px+: adaptive, max 1280px */
-
-  /* ───────────────────────────────────────────────────────────
-   * ANIMATION TIMING MATRIX (Phase 5 Motion Design System)
-   * Semantic naming for all durations to ensure consistency
-   * ─────────────────────────────────────────────────────────── */
-
-  --vx-motion-instant: 0ms;
-  --vx-motion-fast: 80ms; /* For micro-interactions (hover, focus, active) */
-  --vx-motion-normal: 160ms; /* For state changes (dropdowns, colors) */
-  --vx-motion-slow: 320ms; /* For layout shifts, dialogs, page transitions */
-
-  /* Standard durations mapped to the above */
-  --vx-dur-micro: var(--vx-motion-fast);
-  --vx-dur-ui: var(--vx-motion-normal);
-  --vx-dur-layout: var(--vx-motion-slow);
-
-  /* Special sequences */
-  --vx-motion-hero-entrance: 600ms;
-  --vx-motion-float-subtle: 6s;
-  --vx-motion-skeleton: 1.5s;
-
-  /* ───────────────────────────────────────────────────────────
-   * ANIMATION DELAY MATRIX — Stagger patterns for entrance sequences
-   * Used to create visual cascade without JavaScript
-   * ─────────────────────────────────────────────────────────── */
-  --vx-delay-stagger-1: 0ms;
-  --vx-delay-stagger-2: 60ms;
-  --vx-delay-stagger-3: 120ms;
-  --vx-delay-stagger-4: 180ms;
-  --vx-delay-stagger-5: 240ms;
-  --vx-delay-stagger-6: 300ms;
-
-  /* ───────────────────────────────────────────────────────────
-   * EASING FUNCTIONS — Modern cubic-bezier curves (Phase 5)
-   * ─────────────────────────────────────────────────────────── */
-  --vx-ease-standard: cubic-bezier(0.2, 0, 0, 1); /* Snappy, immediate response */
-  --vx-ease-emphasized: cubic-bezier(0.3, 0, 0.1, 1); /* Slightly more dramatic exit */
-  --vx-ease-decelerate: cubic-bezier(0, 0, 0.2, 1); /* For entering elements */
-  --vx-ease-accelerate: cubic-bezier(0.3, 0, 1, 1); /* For exiting elements */
-
-  /* ───────────────────────────────────────────────────────────
-   * COMPONENT SPACING MATRIX — Consistent padding/margin patterns
-   * Applied to card, section, and container components
-   * ─────────────────────────────────────────────────────────── */
-
-  /* Card internal spacing */
-  --vx-card-padding-compact: var(--vx-space-4); /* 8px for dense layouts */
-  --vx-card-padding-standard: var(--vx-space-6); /* 16px for normal cards */
-  --vx-card-padding-spacious: var(--vx-space-8); /* 32px for hero sections */
-
-  /* Card gaps (between items in grid) */
-  --vx-card-gap-compact: var(--vx-space-2); /* 4px for tight layouts */
-  --vx-card-gap-standard: var(--vx-space-4); /* 8px for normal grids */
-  --vx-card-gap-spacious: var(--vx-space-6); /* 16px for feature grids */
-
-  /* Section spacing (vertical rhythm) */
-  --vx-section-margin-compact: var(--vx-space-8); /* 32px between sections */
-  --vx-section-margin-standard: var(--vx-space-10); /* 64px between sections */
-  --vx-section-margin-spacious: var(--vx-space-11); /* 96px for hero sections */
-
-  /* Container gutters (padding on sides) */
-  --vx-gutter-mobile: var(--vx-space-6); /* 16px on mobile */
-  --vx-gutter-tablet: var(--vx-space-7); /* 24px on tablet */
-  --vx-gutter-desktop: var(--vx-space-8); /* 32px on desktop */
-
-  /* ───────────────────────────────────────────────────────────
-   * FOCUS & INTERACTION STATES — Consistent across all components
-   * ─────────────────────────────────────────────────────────── */
+  /* Focus & Touch */
   --vx-focus-ring-width: 2px;
   --vx-focus-ring-offset: 2px;
-  --vx-focus-ring-color: var(--text-1);
+  --vx-focus-ring-color: var(--accent-signal);
   --vx-focus-ring-animate-duration: 160ms;
+  --vx-touch-target-min: 44px;
+  --vx-touch-target-default: 44px;
 
-  /* Touch target minimums */
-  --vx-touch-target-min: 44px; /* Minimum 44×44px for touch */
-  --vx-touch-target-default: 48px; /* Default 48×48px for buttons */
+  /* Card/Section Spacing */
+  --vx-card-padding-compact: 12px;
+  --vx-card-padding-standard: 20px;
+  --vx-card-padding-spacious: 28px;
+  --vx-card-gap-compact: 8px;
+  --vx-card-gap-standard: 12px;
+  --vx-card-gap-spacious: 20px;
+  --vx-section-margin-compact: 40px;
+  --vx-section-margin-standard: 64px;
+  --vx-section-margin-spacious: 88px;
+  --vx-gutter-mobile: 16px;
+  --vx-gutter-tablet: 24px;
+  --vx-gutter-desktop: 32px;
 
-  /* Hover state properties */
-  --vx-hover-opacity: 0.8;
-  --vx-hover-scale: 1.02;
-  --vx-hover-shadow-intensity: 0.05;
-  --vx-hover-elevation: -4px;
-
-  /* ───────────────────────────────────────────────────────────
-   * BORDER & LINE SYSTEM — Hairline-based, no thick borders
-   * ─────────────────────────────────────────────────────────── */
+  --vx-hover-opacity: 0.85;
+  --vx-hover-scale: 1.01;
+  --vx-hover-shadow-intensity: 0.06;
+  --vx-hover-elevation: -2px;
   --vx-border-hairline: 1px;
-  --vx-border-strong: 1px; /* Uses line-2 instead of line-1 */
+  --vx-border-strong: 1px;
 
-  /* ───────────────────────────────────────────────────────────
-   * Z-INDEX LAYERS — Consistent stacking context
-   * ─────────────────────────────────────────────────────────── */
   --vx-z-base: 0;
   --vx-z-sticky: 10;
   --vx-z-dropdown: 100;
@@ -223,103 +150,86 @@
   --vx-z-notification: 1200;
 }
 
-/* ────────────────────────────────────────────────────────────
- * MOBILE TYPOGRAPHY OVERRIDES (< 768px)
- * All adaptive typography variables redefined for mobile
- * ──────────────────────────────────────────────────────────── */
-@media (max-width: 767px) {
-  :root {
-    /* Mobile-optimized typography — More aggressive scaling */
-    --vx-text-display-adaptive: clamp(32px, 7.5vw, 48px);
-    --vx-text-3xl-adaptive: clamp(24px, 5vw, 36px);
-    --vx-text-2xl-adaptive: clamp(20px, 4vw, 32px);
-    --vx-text-xl-adaptive: clamp(17px, 3.5vw, 26px);
-    --vx-text-lg-adaptive: clamp(15px, 2.8vw, 20px);
-    --vx-text-md-adaptive: clamp(14px, 2vw, 17px);
-    --vx-text-sm-adaptive: clamp(12px, 1.8vw, 15px);
-    --vx-text-xs-adaptive: clamp(11px, 1.5vw, 13px);
-
-    /* Mobile container — Full width */
-    --vx-width-adaptive: 100%;
-    --vx-width-shell: 100%;
-    --vx-width-prose: 100%;
-
-    /* Mobile spacing — More generous for touch */
-    --vx-gutter-mobile: var(--vx-space-6); /* 16px */
-    --vx-section-margin-compact: var(--vx-space-7); /* 24px */
-    --vx-card-padding-standard: var(--vx-space-4); /* 8px for cards */
-  }
-}
-
 /* ── SEMANTIC — DARK (canonical) ──────────────────────────── */
 :root,
 .dark {
-  --bg-canvas: oklch(0.14 0 0);
-  --bg-surface: oklch(0.18 0 0);
-  --bg-raised: oklch(0.22 0 0);
-  --bg-hover: oklch(0.25 0 0);
+  --bg-canvas: oklch(0.135 0.005 255);
+  --bg-surface: oklch(0.17 0.006 255);
+  --bg-raised: oklch(0.205 0.007 255);
+  --bg-hover: oklch(0.24 0.008 255);
 
-  --line-1: oklch(0.3 0 0);
-  --line-2: oklch(0.38 0 0);
-  --line-3: oklch(0.45 0 0);
+  --line-1: oklch(0.27 0.007 255);
+  --line-2: oklch(0.35 0.008 255);
+  --line-3: oklch(0.46 0.009 255);
 
-  --text-1: oklch(0.95 0 0);
-  --text-2: oklch(0.75 0 0);
-  --text-3: oklch(0.6 0 0);
+  --text-1: oklch(0.955 0.004 250);
+  --text-2: oklch(0.76 0.008 250);
+  --text-3: oklch(0.6 0.008 250);
 
-  --state-success: oklch(0.63 0.11 145);
-  --state-warning: oklch(0.65 0.12 75);
-  --state-danger: oklch(0.55 0.15 25);
-  --state-info: oklch(0.6 0.15 260);
+  /* Signal Lime Accent — restrained, engineered */
+  --accent-signal: oklch(0.86 0.19 128);
+  --accent-signal-hover: oklch(0.9 0.18 128);
+  --accent-signal-dim: oklch(0.86 0.19 128 / 0.1);
+  --accent-signal-border: oklch(0.86 0.19 128 / 0.35);
+  --accent-signal-ink: oklch(0.15 0.015 130);
 
-  --focus-ring: oklch(0.95 0 0);
+  --state-success: oklch(0.74 0.16 142);
+  --state-warning: oklch(0.76 0.13 78);
+  --state-danger: oklch(0.62 0.18 25);
+  --state-info: oklch(0.7 0.14 245);
 
-  /* Decorative Graphics System (Phase 2.5 + Phase 6 Calibration + Phase Omega) */
-  --bg-grid-color: oklch(0.35 0 0);
-  --bg-grid-opacity: 0.16;
-  --bg-dot-color: oklch(0.5 0 0);
-  --bg-dot-opacity: 0.3;
+  --focus-ring: var(--accent-signal);
 
-  --bg-circle-color: oklch(0.4 0 0);
-  --bg-circle-opacity: 0.15;
-
+  --bg-grid-color: oklch(0.34 0.007 255);
+  --bg-grid-opacity: 0.18;
+  --bg-dot-color: oklch(0.5 0.008 255);
+  --bg-dot-opacity: 0.28;
+  --bg-circle-color: oklch(0.4 0.008 255);
+  --bg-circle-opacity: 0.14;
   --bg-watermark-color: oklch(0.45 0 0);
-  --bg-watermark-opacity: 0.14;
-
-  --bg-coords-color: oklch(0.45 0 0);
+  --bg-watermark-opacity: 0.1;
+  --bg-coords-color: oklch(0.48 0 0);
   --bg-coords-opacity: 0.25;
 }
 
-/* ── SEMANTIC — LIGHT (parity) ────────────────────────────── */
+/* ── SEMANTIC — LIGHT (high-contrast parity) ──────────────── */
 .light {
-  --bg-canvas: oklch(0.99 0 0);
-  --bg-surface: oklch(0.97 0 0);
-  --bg-raised: oklch(0.94 0 0);
-  --bg-hover: oklch(0.91 0 0);
+  --bg-canvas: oklch(0.985 0.003 250);
+  --bg-surface: oklch(0.955 0.004 250);
+  --bg-raised: oklch(0.925 0.005 250);
+  --bg-hover: oklch(0.895 0.006 250);
 
-  --line-1: oklch(0.9 0 0);
-  --line-2: oklch(0.85 0 0);
-  --line-3: oklch(0.6 0 0);
+  --line-1: oklch(0.87 0.006 250);
+  --line-2: oklch(0.78 0.008 250);
+  --line-3: oklch(0.58 0.01 250);
 
-  --text-1: oklch(0.14 0 0);
-  --text-2: oklch(0.4 0 0);
-  --text-3: oklch(0.6 0 0);
+  --text-1: oklch(0.16 0.008 255);
+  --text-2: oklch(0.38 0.01 255);
+  --text-3: oklch(0.52 0.01 255);
 
-  --focus-ring: oklch(0.14 0 0);
+  /* Deeper signal-green on light canvas for WCAG AA readability */
+  --accent-signal: oklch(0.52 0.16 135);
+  --accent-signal-hover: oklch(0.46 0.16 135);
+  --accent-signal-dim: oklch(0.52 0.16 135 / 0.09);
+  --accent-signal-border: oklch(0.52 0.16 135 / 0.34);
+  --accent-signal-ink: oklch(0.99 0 0);
 
-  /* Decorative Graphics System */
-  --bg-grid-color: oklch(0.85 0 0);
-  --bg-grid-opacity: 0.16;
-  --bg-dot-color: oklch(0.6 0 0);
-  --bg-dot-opacity: 0.3;
+  --state-success: oklch(0.52 0.16 142);
+  --state-warning: oklch(0.56 0.14 75);
+  --state-danger: oklch(0.52 0.18 25);
+  --state-info: oklch(0.52 0.15 245);
 
-  --bg-circle-color: oklch(0.8 0 0);
-  --bg-circle-opacity: 0.15;
+  --focus-ring: var(--accent-signal);
 
+  --bg-grid-color: oklch(0.84 0.006 250);
+  --bg-grid-opacity: 0.22;
+  --bg-dot-color: oklch(0.62 0.008 250);
+  --bg-dot-opacity: 0.25;
+  --bg-circle-color: oklch(0.78 0.008 250);
+  --bg-circle-opacity: 0.18;
   --bg-watermark-color: oklch(0.75 0 0);
-  --bg-watermark-opacity: 0.14;
-
-  --bg-coords-color: oklch(0.7 0 0);
+  --bg-watermark-opacity: 0.12;
+  --bg-coords-color: oklch(0.66 0 0);
   --bg-coords-opacity: 0.25;
 }
 
@@ -338,12 +248,18 @@
   --color-text-2: var(--text-2);
   --color-text-3: var(--text-3);
 
+  --color-signal: var(--accent-signal);
+  --color-signal-hover: var(--accent-signal-hover);
+  --color-signal-dim: var(--accent-signal-dim);
+  --color-signal-border: var(--accent-signal-border);
+  --color-signal-ink: var(--accent-signal-ink);
+
   --color-success: var(--state-success);
   --color-warning: var(--state-warning);
   --color-danger: var(--state-danger);
   --color-info: var(--state-info);
 
-  /* Shadcn compatibility (all mapped to VÆRØX semantics — no shadows, hairlines only) */
+  /* Shadcn compatibility */
   --color-background: var(--bg-canvas);
   --color-foreground: var(--text-1);
   --color-card: var(--bg-surface);
@@ -370,7 +286,7 @@
   --radius-sm: var(--vx-radius-1);
   --radius-md: var(--vx-radius-2);
   --radius-lg: var(--vx-radius-2);
-  --radius-xl: var(--vx-radius-2);
+  --radius-xl: var(--vx-radius-3);
 
   --duration-80: var(--vx-dur-micro);
   --duration-160: var(--vx-dur-ui);
@@ -401,15 +317,16 @@
     background-color: var(--bg-canvas);
     color: var(--text-1);
     min-height: 100dvh;
+    overflow-x: hidden;
   }
 
   ::selection {
-    background: var(--text-1);
-    color: var(--bg-canvas);
+    background: var(--accent-signal);
+    color: var(--accent-signal-ink);
   }
 
   :focus-visible {
-    outline: 1px solid var(--focus-ring);
+    outline: 2px solid var(--focus-ring);
     outline-offset: 2px;
   }
 
@@ -417,18 +334,17 @@
   textarea,
   select {
     transition:
-      background-color 200ms var(--vx-ease-standard),
-      border-color 200ms var(--vx-ease-standard),
-      box-shadow 200ms var(--vx-ease-standard);
+      background-color 180ms var(--vx-ease-standard),
+      border-color 180ms var(--vx-ease-standard),
+      box-shadow 180ms var(--vx-ease-standard);
   }
 
-  input:focus,
-  textarea:focus,
-  select:focus {
+  input:focus-visible,
+  textarea:focus-visible,
+  select:focus-visible {
     outline: none;
-    box-shadow:
-      0 0 0 2px var(--bg-canvas),
-      0 0 0 4px var(--text-1);
+    border-color: var(--accent-signal);
+    box-shadow: 0 0 0 1px var(--accent-signal);
   }
 
   code,
@@ -439,15 +355,13 @@
     font-feature-settings: "zero", "ss01";
   }
 
-  /* Global link transitions */
   a {
     transition:
       color var(--vx-motion-fast) var(--vx-ease-standard),
       opacity var(--vx-motion-fast) var(--vx-ease-standard),
-      text-decoration var(--vx-motion-fast) var(--vx-ease-standard);
+      border-color var(--vx-motion-fast) var(--vx-ease-standard);
   }
 
-  /* Accessibility: Prefers Reduced Motion Global Enforcement */
   @media (prefers-reduced-motion: reduce) {
     *,
     ::before,
@@ -460,9 +374,7 @@
   }
 }
 
-/* ── Utilities ───────────────────────────────────────────── */
-
-/* Type: sans, mono; tabular-nums default on mono */
+/* ── Typography Utilities ────────────────────────────────── */
 @utility font-display {
   font-family: var(--vx-font-sans);
   letter-spacing: var(--vx-tracking-display);
@@ -477,9 +389,6 @@
   font-variant-numeric: tabular-nums;
 }
 
-/* Adaptive Typography — scales smoothly across desktop resolutions
- * These use clamp(min, preferred, max) to ensure smooth scaling
- * Desktop 1366–3440px maintains visual consistency */
 @utility text-display-xl {
   font-family: var(--vx-font-sans);
   font-size: var(--vx-text-display-adaptive);
@@ -497,33 +406,32 @@
 @utility text-heading-xl {
   font-family: var(--vx-font-sans);
   font-size: var(--vx-text-3xl-adaptive);
-  line-height: var(--vx-leading-tight);
+  line-height: 1.15;
   letter-spacing: var(--vx-tracking-tight);
   font-weight: 500;
 }
 @utility text-heading-l {
   font-family: var(--vx-font-sans);
   font-size: var(--vx-text-2xl-adaptive);
-  line-height: var(--vx-leading-tight);
+  line-height: 1.2;
   letter-spacing: var(--vx-tracking-tight);
   font-weight: 500;
 }
 @utility text-heading-m {
   font-family: var(--vx-font-sans);
   font-size: var(--vx-text-xl-adaptive);
-  line-height: var(--vx-leading-tight);
+  line-height: 1.25;
   letter-spacing: var(--vx-tracking-tight);
   font-weight: 500;
 }
 @utility text-heading-s {
   font-family: var(--vx-font-sans);
   font-size: var(--vx-text-lg-adaptive);
-  line-height: var(--vx-leading-tight);
-  letter-spacing: var(--vx-tracking-tight);
+  line-height: 1.3;
+  letter-spacing: -0.01em;
   font-weight: 500;
 }
 
-/* Body / Prose Typography */
 @utility text-body-l {
   font-family: var(--vx-font-sans);
   font-size: var(--vx-text-lg-adaptive);
@@ -539,50 +447,49 @@
 @utility text-body-s {
   font-family: var(--vx-font-sans);
   font-size: var(--vx-text-sm-adaptive);
-  line-height: var(--vx-leading-prose);
+  line-height: 1.6;
   font-weight: 400;
 }
 
-/* Metadata & UI Typography */
 @utility text-overline {
   font-family: var(--vx-font-mono);
-  font-size: 10px;
-  letter-spacing: 0.14em;
+  font-size: 11px;
+  letter-spacing: 0.12em;
   text-transform: uppercase;
-  font-weight: 400;
+  font-weight: 500;
 }
 @utility text-metadata {
   font-family: var(--vx-font-mono);
-  font-size: 10px;
-  letter-spacing: 0.14em;
+  font-size: 11px;
+  letter-spacing: 0.1em;
   text-transform: uppercase;
   font-variant-numeric: tabular-nums;
   font-weight: 400;
 }
 @utility text-label {
   font-family: var(--vx-font-mono);
-  font-size: 11px;
-  letter-spacing: 0.14em;
+  font-size: 12px;
+  letter-spacing: 0.08em;
   text-transform: uppercase;
   font-weight: 400;
 }
 @utility text-nav {
   font-family: var(--vx-font-mono);
-  font-size: 11px;
-  letter-spacing: 0.14em;
+  font-size: 11.5px;
+  letter-spacing: 0.1em;
   text-transform: uppercase;
-  font-weight: 400;
+  font-weight: 500;
 }
 @utility text-button {
   font-family: var(--vx-font-mono);
-  font-size: 11px;
-  letter-spacing: 0.14em;
+  font-size: 12px;
+  letter-spacing: 0.1em;
   text-transform: uppercase;
-  font-weight: 400;
+  font-weight: 500;
 }
 @utility text-caption {
   font-family: var(--vx-font-sans);
-  font-size: 11px;
+  font-size: 13px;
   line-height: var(--vx-leading-ui);
   font-weight: 400;
 }
@@ -592,6 +499,12 @@
   font-variant-numeric: tabular-nums;
   font-weight: 400;
 }
+@utility text-mono-lg {
+  font-family: var(--vx-font-mono);
+  font-size: 15px;
+  font-variant-numeric: tabular-nums;
+  font-weight: 500;
+}
 @utility text-stat {
   font-family: var(--vx-font-mono);
   font-size: var(--vx-text-3xl-adaptive);
@@ -600,7 +513,7 @@
   font-weight: 400;
 }
 
-/* Prose width */
+/* Container widths */
 @utility w-prose {
   max-width: var(--vx-width-prose);
 }
@@ -614,7 +527,7 @@
   max-width: var(--vx-width-adaptive);
 }
 
-/* Hairlines — the only structural device */
+/* Hairlines */
 @utility hairline-t {
   border-top: 1px solid var(--line-1);
 }
@@ -634,57 +547,18 @@
   border: 1px solid var(--line-2);
 }
 
-/* 45° geometry — inherited from the mark */
-@utility diagonal-45 {
-  background-image: linear-gradient(
-    45deg,
-    transparent calc(50% - 0.5px),
-    var(--line-2) calc(50% - 0.5px),
-    var(--line-2) calc(50% + 0.5px),
-    transparent calc(50% + 0.5px)
-  );
-}
-@utility corner-cut-tr {
-  clip-path: polygon(0 0, calc(100% - 12px) 0, 100% 12px, 100% 100%, 0 100%);
-}
-@utility corner-cut-bl {
-  clip-path: polygon(0 0, 100% 0, 100% 100%, 12px 100%, 0 calc(100% - 12px));
-}
-/* Blueprint Dot Grid */
+/* Surfaces & Patterns */
 @utility bg-dot-grid {
   background-image: radial-gradient(var(--bg-dot-color) 1px, transparent 1px);
-  background-size: 16px 16px;
-  opacity: var(--bg-dot-opacity);
-}
-/* System glow backdrop */
-@utility system-glow {
-  background: radial-gradient(circle at 50% 0%, oklch(0.3 0 0 / 0.15) 0%, transparent 50%);
-}
-/* Notched frame — 45° cut on TR + BL corners; echoes the diamond mark */
-@utility notch-frame {
-  clip-path: polygon(
-    0 0,
-    calc(100% - 10px) 0,
-    100% 10px,
-    100% 100%,
-    10px 100%,
-    0 calc(100% - 10px)
-  );
-}
-/* Corner ticks — 45° L-brackets at the four corners of a container */
-@utility corner-ticks {
-  position: relative;
-}
-@utility corner-ticks-inner {
-  position: absolute;
-  width: 10px;
-  height: 10px;
-  border-color: var(--line-2);
+  background-size: 18px 18px;
 }
 
-/* Motion — restrained */
+@utility bg-surface-2 {
+  background-color: var(--bg-raised);
+}
+
 @utility transition-ui {
-  transition-property: background-color, border-color, color, opacity, transform;
+  transition-property: background-color, border-color, color, opacity, transform, box-shadow;
   transition-duration: var(--vx-dur-ui);
   transition-timing-function: var(--vx-ease-standard);
 }
@@ -694,7 +568,6 @@
   transition-timing-function: var(--vx-ease-standard);
 }
 
-/* Status dot */
 @utility dot {
   display: inline-block;
   width: 6px;
@@ -703,79 +576,21 @@
   background: currentColor;
 }
 
-/* Card hover — 1px brighter border + very slight elevation.
- * Applied to interactive cells; kept intentionally restrained. */
 @utility card-hover {
   transition:
     background-color var(--vx-dur-ui) var(--vx-ease-standard),
-    box-shadow var(--vx-dur-ui) var(--vx-ease-standard),
+    border-color var(--vx-dur-ui) var(--vx-ease-standard),
     transform var(--vx-dur-ui) var(--vx-ease-standard);
 }
 @utility card-hover-on {
-  background-color: oklch(from var(--bg-surface) l c h / 0.8);
-  backdrop-filter: blur(12px);
-  box-shadow:
-    inset 0 0 0 1px var(--line-2),
-    0 1px 0 0 oklch(1 0 0 / 0.05),
-    0 16px 32px -16px oklch(0 0 0 / 0.6);
+  background-color: var(--bg-surface);
 }
 
-/* Reveal — brief mount fade; respects prefers-reduced-motion below */
-@utility reveal {
-  animation: vx-reveal 320ms var(--vx-ease-standard) both;
-}
-@keyframes vx-reveal {
-  from {
-    opacity: 0;
-    transform: translateY(4px);
-  }
-  to {
-    opacity: 1;
-    transform: translateY(0);
-  }
-}
-
-/* Skeleton — 1px hairline block, subtle soft pulse */
-@utility skeleton {
-  background: var(--bg-surface);
-  border: 1px solid var(--line-1);
-  animation: vx-skeleton var(--vx-motion-skeleton) ease-in-out infinite;
-}
-@keyframes vx-skeleton {
-  0%,
-  100% {
-    opacity: 0.85;
-  }
-  50% {
-    opacity: 1;
-  }
-}
-
-/* Page Transition — Subtle fade and 2px up on route change */
-@utility animate-page-in {
-  animation: vx-page-in var(--vx-motion-slow) var(--vx-ease-decelerate) forwards;
-}
-@keyframes vx-page-in {
-  0% {
-    opacity: 0;
-    transform: translateY(2px);
-  }
-  100% {
-    opacity: 1;
-    transform: translateY(0);
-  }
-}
-
-/* ═════════════════════════════════════════════════════════════
- * ANIMATION KEYFRAMES — Premium, Minimal Motion System
- * Motion Level: 3/10 (refined, crafted, never jarring)
- * ═════════════════════════════════════════════════════════════ */
-
-/* Hero entrance — staggered fade + slide up */
+/* Motion Keyframes */
 @keyframes vx-hero-entrance {
   from {
     opacity: 0;
-    transform: translateY(12px);
+    transform: translateY(10px);
   }
   to {
     opacity: 1;
@@ -783,11 +598,10 @@
   }
 }
 
-/* Scroll reveal — fade + slide up for sections */
 @keyframes vx-scroll-reveal {
   from {
     opacity: 0;
-    transform: translateY(12px);
+    transform: translateY(10px);
   }
   to {
     opacity: 1;
@@ -795,7 +609,17 @@
   }
 }
 
-/* Command palette modal entrance — scale + fade backdrop */
+@keyframes vx-page-in {
+  from {
+    opacity: 0;
+    transform: translateY(2px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
 @keyframes vx-modal-entrance {
   from {
     opacity: 0;
@@ -807,7 +631,6 @@
   }
 }
 
-/* Command palette backdrop entrance */
 @keyframes vx-backdrop-entrance {
   from {
     opacity: 0;
@@ -817,160 +640,63 @@
   }
 }
 
-/* Mobile menu entrance — slide + fade */
-@keyframes vx-menu-entrance {
-  from {
-    opacity: 0;
-    transform: translateY(-20px);
-  }
-  to {
-    opacity: 1;
-    transform: translateY(0);
-  }
-}
-
-/* Navigation underline growth — left to right */
-@keyframes vx-underline-grow {
-  from {
-    transform: scaleX(0);
-    transform-origin: left;
-  }
-  to {
-    transform: scaleX(1);
-    transform-origin: left;
-  }
-}
-
-/* Arrow nudge right on hover */
-@keyframes vx-arrow-nudge {
-  0% {
-    transform: translateX(0);
-  }
-  100% {
-    transform: translateX(3px);
-  }
-}
-
-/* Subtle floating motion for background artwork — barely perceptible
-   Used on blueprint circles and decorative elements to create depth */
 @keyframes vx-float-subtle {
   0%,
   100% {
     transform: translateY(0px);
   }
   50% {
-    transform: translateY(8px);
+    transform: translateY(6px);
   }
 }
 
-/* Card hover elevation + shadow — premium interactive feel */
-@keyframes vx-card-hover-in {
-  from {
-    transform: translateY(0) scale(1);
-    box-shadow: 0 1px 3px oklch(0 0 0 / 0.1);
-  }
-  to {
-    transform: translateY(-4px) scale(1.01);
-    box-shadow:
-      0 8px 24px oklch(1 0 0 / 0.05),
-      0 1px 3px oklch(0 0 0 / 0.3);
-  }
-}
-
-/* Focus ring animation — subtle pulse on focus */
-@keyframes vx-focus-pulse {
-  0% {
-    box-shadow: 0 0 0 0 oklch(1 0 0 / 0.4);
-  }
-  70% {
-    box-shadow: 0 0 0 6px oklch(1 0 0 / 0);
-  }
-  100% {
-    box-shadow: 0 0 0 0 oklch(1 0 0 / 0);
-  }
-}
-
-/* Button CTA hover — enhanced scale and brightness */
-@keyframes vx-button-cta-hover {
-  from {
-    transform: scale(1);
-    opacity: 1;
-  }
-  to {
-    transform: scale(1.02);
-    opacity: 0.9;
-  }
-}
-
-/* Logo rotation on hover — very subtle */
-@keyframes vx-logo-hover {
-  from {
-    transform: rotate(0deg) scale(1);
-  }
-  to {
-    transform: rotate(-2deg) scale(1.02);
-  }
-}
-
-/* Section reveal staggered children — fade + slide with stagger */
-@keyframes vx-reveal-child {
-  from {
-    opacity: 0;
-    transform: translateY(16px);
-  }
-  to {
-    opacity: 1;
-    transform: translateY(0);
-  }
-}
-
-/* Cursor glow effect — very subtle halo for premium feel */
-@keyframes vx-glow-pulse {
-  0%,
-  100% {
-    opacity: 0.5;
-    filter: blur(2px);
-  }
-  50% {
-    opacity: 0.8;
-    filter: blur(3px);
-  }
-}
-
-/* ═════════════════════════════════════════════════════════════
- * ANIMATION UTILITIES — Using semantic timing tokens
- * All durations reference the centralized token system
- * ═════════════════════════════════════════════════════════════ */
-
-/* Hero entrance — applied with staggered delays per element */
 @utility animate-hero-logo {
   animation: vx-hero-entrance var(--vx-motion-hero-entrance) var(--vx-ease-standard)
     var(--vx-delay-stagger-1) both;
 }
-
 @utility animate-hero-metadata {
   animation: vx-hero-entrance var(--vx-motion-hero-entrance) var(--vx-ease-standard)
     var(--vx-delay-stagger-2) both;
 }
-
 @utility animate-hero-heading {
   animation: vx-hero-entrance var(--vx-motion-hero-entrance) var(--vx-ease-standard)
     var(--vx-delay-stagger-3) both;
 }
-
 @utility animate-hero-description {
   animation: vx-hero-entrance var(--vx-motion-hero-entrance) var(--vx-ease-standard)
     var(--vx-delay-stagger-4) both;
 }
-
 @utility animate-hero-buttons {
   animation: vx-hero-entrance var(--vx-motion-hero-entrance) var(--vx-ease-standard)
     var(--vx-delay-stagger-5) both;
 }
-
-/* Scroll reveal — triggered by JS when scrolled into view */
-@utility animate-scroll-reveal {
-  animation: vx-scroll-reveal var(--vx-motion-scroll-reveal) var(--vx-ease-standard) both;
+@utility animate-page-in {
+  animation: vx-page-in var(--vx-motion-slow) var(--vx-ease-decelerate) forwards;
+}
+@utility animate-modal-entrance {
+  animation: vx-modal-entrance var(--vx-motion-modal-entrance) var(--vx-ease-standard) both;
+}
+@utility animate-backdrop-entrance {
+  animation: vx-backdrop-entrance var(--vx-motion-modal-entrance) var(--vx-ease-standard) both;
+}
+@utility animate-float-subtle {
+  animation: vx-float-subtle var(--vx-motion-float-subtle) ease-in-out infinite;
+}
+@utility animate-card-hover-elevation {
+  transition:
+    background-color var(--vx-dur-ui) var(--vx-ease-standard),
+    border-color var(--vx-dur-ui) var(--vx-ease-standard),
+    transform var(--vx-dur-ui) var(--vx-ease-standard);
+}
+@utility animate-button-cta-hover {
+  transition:
+    transform var(--vx-motion-button-press) var(--vx-ease-standard),
+    background-color var(--vx-dur-ui) var(--vx-ease-standard),
+    border-color var(--vx-dur-ui) var(--vx-ease-standard),
+    opacity var(--vx-motion-button-press) var(--vx-ease-standard);
+}
+@utility animate-logo-hover {
+  transition: opacity var(--vx-motion-logo-hover) var(--vx-ease-standard);
 }
 
 @layer base {
@@ -979,496 +705,10 @@
   }
 }
 
-/* Command palette modal */
-@utility animate-modal-entrance {
-  animation: vx-modal-entrance var(--vx-motion-modal-entrance) var(--vx-ease-standard) both;
-}
-
-@utility animate-backdrop-entrance {
-  animation: vx-backdrop-entrance var(--vx-motion-modal-entrance) var(--vx-ease-standard) both;
-}
-
-/* Mobile menu */
-@utility animate-menu-entrance {
-  animation: vx-menu-entrance var(--vx-motion-menu-slide) var(--vx-ease-standard) both;
-}
-
-/* Floating background artwork — subtle, continuous, never distracting */
-@utility animate-float-subtle {
-  animation: vx-float-subtle var(--vx-motion-float-subtle) ease-in-out infinite;
-}
-
-/* Card hover elevation — used on services, projects, standard cards */
-@utility animate-card-hover-elevation {
-  transition:
-    transform var(--vx-motion-card-hover) var(--vx-ease-standard),
-    box-shadow var(--vx-motion-card-hover) var(--vx-ease-standard),
-    background-color var(--vx-dur-ui) var(--vx-ease-standard),
-    border-color var(--vx-dur-ui) var(--vx-ease-standard);
-  will-change: transform, box-shadow;
-}
-
-/* Apply on hover */
-@layer base {
-  .card-hover-elevation:hover {
-    transform: translateY(var(--vx-hover-elevation)) scale(var(--vx-hover-scale));
-    box-shadow:
-      0 8px 24px oklch(1 0 0 / var(--vx-hover-shadow-intensity)),
-      0 1px 3px oklch(0 0 0 / 0.3);
-  }
-
-  /* Optimize for mobile: no elevation on touch */
-  @media (hover: none) and (pointer: coarse) {
-    .card-hover-elevation:active {
-      transform: translateY(-2px) scale(1.005);
-      box-shadow: 0 4px 12px oklch(1 0 0 / 0.03);
-    }
-  }
-}
-
-/* Button CTA premium hover — snappy, responsive feedback */
-@utility animate-button-cta-hover {
-  transition:
-    transform var(--vx-motion-button-press) var(--vx-ease-standard),
-    opacity var(--vx-motion-button-press) var(--vx-ease-standard),
-    box-shadow var(--vx-motion-button-press) var(--vx-ease-standard);
-  will-change: transform;
-}
-
-@layer base {
-  .button-cta-hover:hover {
-    transform: scale(var(--vx-hover-scale));
-  }
-
-  .button-cta-hover:active {
-    transform: scale(0.98);
-  }
-
-  /* Mobile touch optimization */
-  @media (hover: none) and (pointer: coarse) {
-    .button-cta-hover:active {
-      transform: scale(0.99);
-    }
-  }
-}
-
-/* Logo hover — subtle rotation and scale for premium feel */
-@utility animate-logo-hover {
-  transition: transform var(--vx-motion-logo-hover) var(--vx-ease-standard);
-  will-change: transform;
-}
-
-@layer base {
-  .logo-hover:hover {
-    transform: rotate(-2deg) scale(var(--vx-hover-scale));
-  }
-}
-
-/* Reveal child — staggered reveal for section items */
-@utility animate-reveal-child {
-  animation: vx-reveal-child var(--vx-motion-reveal-child) var(--vx-ease-standard) both;
-}
-
-/* Focus ring animation — for keyboard navigation */
-@utility animate-focus-ring {
-  transition: box-shadow var(--vx-focus-ring-animate-duration) var(--vx-ease-standard);
-}
-
-@layer base {
-  .focus-ring-animation:focus-visible {
-    outline: none;
-    box-shadow:
-      0 0 0 var(--vx-focus-ring-width) var(--bg-canvas),
-      0 0 0 calc(var(--vx-focus-ring-width) + var(--vx-focus-ring-offset))
-        var(--vx-focus-ring-color);
-  }
-}
-
-/* Link hover glow — subtle brightening */
-@utility hover-text-glow {
-  transition:
-    color var(--vx-motion-link-hover) var(--vx-ease-standard),
-    text-shadow var(--vx-motion-link-hover) var(--vx-ease-standard);
-}
-
-@layer base {
-  .hover-text-glow:hover {
-    text-shadow: 0 0 8px oklch(1 0 0 / 0.3);
-  }
-}
-
-/* Navigation link underline — pseudo-element animation */
-@layer base {
-  .nav-link-underline {
-    position: relative;
-  }
-
-  .nav-link-underline::after {
-    content: "";
-    position: absolute;
-    left: 0;
-    right: 0;
-    bottom: -2px;
-    height: 1px;
-    background-color: currentColor;
-    transform: scaleX(0);
-    transform-origin: left;
-    transition:
-      transform var(--vx-motion-underline-grow) ease-out,
-      opacity var(--vx-motion-underline-grow) ease-out;
-    opacity: 0;
-  }
-
-  .nav-link-underline:hover::after {
-    transform: scaleX(1);
-    opacity: 1;
-  }
-}
-
-/* Card hover lift + color transition */
-@layer base {
-  .card-lift-on-hover {
-    transition:
-      transform var(--vx-motion-link-hover) ease-out,
-      background-color var(--vx-dur-ui) var(--vx-ease-standard),
-      border-color var(--vx-dur-ui) var(--vx-ease-standard);
-  }
-
-  .card-lift-on-hover:hover {
-    transform: translateY(-2px);
-  }
-
-  /* Button scale + color on hover */
-  .button-hover-scale {
-    transition:
-      transform var(--vx-motion-button-press) ease-out,
-      background-color var(--vx-dur-ui) var(--vx-ease-standard),
-      border-color var(--vx-dur-ui) var(--vx-ease-standard);
-  }
-
-  .button-hover-scale:hover {
-    transform: scale(1.01);
-  }
-
-  /* Arrow nudge on hover */
-  .arrow-nudge {
-    display: inline-block;
-    transition: transform var(--vx-motion-link-hover) ease-out;
-  }
-
-  .group:hover .arrow-nudge {
-    transform: translateX(3px);
-  }
-}
-
-/* ═════════════════════════════════════════════════════════════
- * ACCESSIBILITY: Respect prefers-reduced-motion
- * ═════════════════════════════════════════════════════════════ */
-
-@media (prefers-reduced-motion: reduce) {
-  *,
-  *::before,
-  *::after {
-    transition-duration: 0.01ms !important;
-    animation-duration: 0.01ms !important;
-    animation-iteration-count: 1 !important;
-  }
-}
-
-/* ═════════════════════════════════════════════════════════════
- * PHASE 1C: RESPONSIVE LAYOUT UTILITIES
- * Semantic layout patterns using breakpoint tokens
- * ═════════════════════════════════════════════════════════════ */
-
-/* Responsive grid columns */
-@utility grid-responsive-cards {
-  display: grid;
-  grid-template-columns: 1fr;
-  gap: var(--vx-card-gap-standard);
-}
-
-@utility grid-services {
-  display: grid;
-  grid-template-columns: 1fr;
-  gap: var(--vx-card-gap-standard);
-}
-
-@utility grid-projects {
-  display: grid;
-  grid-template-columns: 1fr;
-  gap: var(--vx-card-gap-standard);
-}
-
-@utility grid-standards {
-  display: grid;
-  grid-template-columns: 1fr;
-  gap: var(--vx-card-gap-standard);
-}
-
-/* Container widths */
-@utility container-max-prose {
-  max-width: var(--vx-width-prose);
-  margin-left: auto;
-  margin-right: auto;
-}
-
-@utility container-max-docs {
-  max-width: var(--vx-width-docs);
-  margin-left: auto;
-  margin-right: auto;
-}
-
-@utility container-max-shell {
-  max-width: var(--vx-width-shell);
-  margin-left: auto;
-  margin-right: auto;
-}
-
-@utility container-max-adaptive {
-  max-width: var(--vx-width-adaptive);
-  margin-left: auto;
-  margin-right: auto;
-}
-
-/* Focus and interaction states */
-@utility focus-ring {
-  outline: none;
-  box-shadow:
-    0 0 0 var(--vx-focus-ring-width) var(--bg-canvas),
-    0 0 0 calc(var(--vx-focus-ring-width) + var(--vx-focus-ring-offset)) var(--vx-focus-ring-color);
-}
-
-@utility interactive {
-  cursor: pointer;
-  user-select: none;
-  transition: all 160ms var(--vx-ease-standard);
-}
-
-/* Legacy card padding helpers */
-@layer base {
-  .card-compact {
-    padding: var(--vx-card-padding-compact);
-  }
-
-  .card-standard {
-    padding: var(--vx-card-padding-standard);
-  }
-
-  .card-spacious {
-    padding: var(--vx-card-padding-spacious);
-  }
-
-  /* Tablet+ responsive grid adjustments */
-  @media (min-width: 768px) {
-    .grid-responsive-cards {
-      grid-template-columns: repeat(2, 1fr);
-    }
-
-    .grid-services {
-      grid-template-columns: repeat(2, 1fr);
-      gap: var(--vx-card-gap-spacious);
-    }
-
-    .grid-projects {
-      grid-template-columns: repeat(2, 1fr);
-    }
-
-    .grid-standards {
-      grid-template-columns: repeat(3, 1fr);
-      gap: var(--vx-card-gap-spacious);
-    }
-  }
-
-  /* Desktop responsive grid adjustments */
-  @media (min-width: 1280px) {
-    .grid-responsive-cards {
-      grid-template-columns: repeat(4, 1fr);
-    }
-
-    .grid-services {
-      grid-template-columns: repeat(4, 1fr);
-    }
-
-    .grid-projects {
-      grid-template-columns: repeat(3, 1fr);
-    }
-  }
-}
-
-/* ═════════════════════════════════════════════════════════════
- * MOBILE OPTIMIZATIONS
- * ═════════════════════════════════════════════════════════════ */
-
 @media (max-width: 767px) {
-  /* Safe area support for notched devices */
-  html,
-  body {
-    padding-left: env(safe-area-inset-left);
-    padding-right: env(safe-area-inset-right);
-  }
-
-  /* Container gutters on mobile */
-  .w-adaptive,
-  .w-shell {
-    max-width: 100%;
-    padding-left: var(--vx-gutter-mobile);
-    padding-right: var(--vx-gutter-mobile);
-  }
-
-  /* Touch targets: minimum 44px × 44px for finger size */
-  button,
-  a[role="button"],
-  [role="button"],
-  input[type="checkbox"],
-  input[type="radio"] {
-    min-height: var(--vx-touch-target-min);
-    min-width: var(--vx-touch-target-min);
-    padding: 0.75rem 1rem;
-  }
-
-  /* Stack all grid layouts vertically on mobile */
-  .grid-cols-2,
-  .grid-cols-3,
-  .grid-cols-4,
-  .grid-cols-6 {
-    grid-template-columns: 1fr !important;
-  }
-
-  /* Reduce card padding on mobile for more content */
-  [className*="bg-canvas"] {
-    padding: var(--vx-card-padding-compact);
-  }
-
-  /* Display-level typography: tighter line-height on mobile */
-  .text-display-adaptive {
-    line-height: 1.15;
-    letter-spacing: var(--vx-tracking-display);
-    margin-bottom: 1.5rem;
-  }
-
-  /* Section spacing: responsive on mobile */
-  section {
-    margin-top: var(--vx-section-margin-compact);
-    margin-bottom: var(--vx-section-margin-compact);
-  }
-
-  /* Meta information: consistent sizing */
-  [class*="font-mono"][class*="text"] {
-    font-size: var(--vx-text-xs);
-    letter-spacing: 0.12em;
-  }
-
-  /* Navigation: optimized for mobile */
-  header {
-    padding: var(--vx-space-6);
-    flex-wrap: wrap;
-  }
-
-  /* Hide desktop primary navigation on mobile */
-  nav[aria-label="Primary"] {
-    display: none !important;
-  }
-
-  /* Mobile navigation trigger (hamburger menu) */
-  .mobile-nav-trigger {
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    width: var(--vx-touch-target-default);
-    height: var(--vx-touch-target-default);
-  }
-
-  /* Blueprint overlay: hide on mobile (screen too small) */
-  [aria-hidden="true"][class*="pointer-events-none"] {
-    display: none !important;
-  }
-
-  /* Paragraph text: larger and more readable on mobile */
-  p {
-    max-width: 100%;
-    line-height: var(--vx-leading-prose);
-    margin-bottom: 1.5rem;
-  }
-
-  /* List items: more vertical space for touch */
-  li {
-    padding: var(--vx-space-3) 0;
-  }
-
-  /* Form controls: full width, larger for touch, font 16px prevents zoom */
   input,
   textarea,
   select {
-    width: 100%;
-    padding: var(--vx-space-4);
-    margin-bottom: var(--vx-space-5);
-    font-size: 16px; /* Prevents iOS zoom on focus */
-    border-color: var(--line-1);
-  }
-
-  /* Landscape mode on mobile: reduce vertical spacing */
-  @media (max-height: 500px) {
-    section {
-      margin-top: var(--vx-section-margin-compact);
-      margin-bottom: var(--vx-section-margin-compact);
-    }
-
-    .text-display-adaptive {
-      margin-bottom: 1rem;
-    }
-  }
-}
-
-/* ═════════════════════════════════════════════════════════════
- * TABLET OPTIMIZATIONS (768px – 1279px)
- * Bridge between mobile and desktop layouts
- * ═════════════════════════════════════════════════════════════ */
-
-@media (min-width: 768px) and (max-width: 1279px) {
-  /* Tablet container: wider than mobile but not full desktop */
-  .w-adaptive,
-  .w-shell {
-    max-width: 100%;
-    padding-left: var(--vx-gutter-tablet);
-    padding-right: var(--vx-gutter-tablet);
-  }
-
-  /* Grid layouts on tablet: 2 columns */
-  .grid-cols-3,
-  .grid-cols-4,
-  .grid-cols-6 {
-    grid-template-columns: repeat(2, 1fr) !important;
-  }
-
-  /* Maintain 3 columns on tablet if explicitly set */
-  .md\:grid-cols-3 {
-    grid-template-columns: repeat(2, 1fr) !important;
-  }
-
-  /* Section spacing: moderate on tablet */
-  section {
-    margin-top: var(--vx-section-margin-standard);
-    margin-bottom: var(--vx-section-margin-standard);
-  }
-}
-
-/* ═════════════════════════════════════════════════════════════
- * DESKTOP OPTIMIZATIONS (1280px+)
- * Full-featured desktop layout
- * ═════════════════════════════════════════════════════════════ */
-
-@media (min-width: 1280px) {
-  /* Desktop container: adaptive width with max-width */
-  .w-adaptive,
-  .w-shell {
-    max-width: var(--vx-width-shell);
-    padding-left: var(--vx-gutter-desktop);
-    padding-right: var(--vx-gutter-desktop);
-  }
-
-  /* Section spacing on desktop: generous */
-  section {
-    margin-top: var(--vx-section-margin-standard);
-    margin-bottom: var(--vx-section-margin-standard);
+    font-size: 16px;
   }
 }

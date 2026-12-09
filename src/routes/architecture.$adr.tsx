@@ -15,7 +15,7 @@ export const Route = createFileRoute("/architecture/$adr")({
   },
   head: ({ loaderData }) => {
     const a = loaderData?.adr;
-    const title = a ? `ADR·${a.number} · ${a.title} — Vaerox` : "ADR — Vaerox";
+    const title = a ? `ADR·${a.number} · ${a.title} — VÆRØX` : "ADR — VÆRØX";
     const desc = a?.context ?? "Architecture Decision Record.";
     return {
       meta: [

@@ -1,8 +1,7 @@
 import type { ReactNode } from "react";
 
 /**
- * Shared page header used across the Systems / Projects / Research surfaces.
- * Same typography as the homepage, denser scale.
+ * Shared page header used across studio and archive surfaces.
  */
 export function PageHeader({
   section,
@@ -16,31 +15,25 @@ export function PageHeader({
   meta?: { label: string; value: string }[];
 }) {
   return (
-    <header className="pt-20 md:pt-24 pb-10">
-      <div className="flex items-center gap-3 mb-8">
+    <header className="pt-14 md:pt-20 pb-10">
+      <div className="flex items-center gap-3 mb-6">
         <span
           aria-hidden="true"
-          className="inline-block h-[8px] w-[8px] rotate-45 border border-line-3"
+          className="inline-block h-[8px] w-[8px] rotate-45 border border-signal bg-signal-dim"
         />
         <span className="text-overline text-text-3">{section}</span>
       </div>
 
-      <h1 className="text-display-xl max-w-[820px] text-balance">{title}</h1>
+      <h1 className="text-display-xl max-w-[880px] text-balance text-text-1">{title}</h1>
 
-      <div className="mt-4 flex items-center gap-4 text-overline text-text-3 tabular opacity-60">
-        <span>MEM.ALLOC · 0x00A1</span>
-        <span className="inline-block w-px h-3 bg-line-2" />
-        <span>SYS.STATE · ONLINE</span>
-      </div>
-
-      <p className="mt-6 max-w-[620px] text-text-2 text-body-m">{summary}</p>
+      <p className="mt-6 max-w-[680px] text-text-2 text-body-m">{summary}</p>
 
       {meta && meta.length > 0 && (
-        <dl className="mt-10 grid grid-cols-2 md:grid-cols-4 gap-px bg-line-1 hairline">
+        <dl className="mt-10 grid grid-cols-2 lg:grid-cols-4 gap-px bg-line-1 hairline">
           {meta.map((m) => (
             <div key={m.label} className="bg-canvas px-4 pt-3 pb-4">
-              <dt className="text-overline text-text-3 opacity-70">{m.label}</dt>
-              <dd className="text-mono-lg text-text-1 mt-2 tabular tracking-[-0.005em]">
+              <dt className="text-overline text-text-3">{m.label}</dt>
+              <dd className="text-mono-lg text-text-1 mt-2 tabular tracking-[-0.005em] truncate">
                 {m.value}
               </dd>
             </div>
@@ -53,7 +46,6 @@ export function PageHeader({
 
 /**
  * Toolbar — search input on the left, filter chips on the right.
- * Purely presentational; parent owns state.
  */
 export function Toolbar({
   query,
@@ -76,7 +68,7 @@ export function Toolbar({
     <div className="hairline bg-canvas">
       <div className="grid grid-cols-1 md:grid-cols-[1fr_auto] gap-px bg-line-1">
         <label className="bg-canvas flex items-center gap-3 px-4 py-3">
-          <span className="text-overline text-text-3 opacity-70">Search</span>
+          <span className="text-overline text-text-3">Search</span>
           <input
             type="search"
             value={query}
@@ -84,7 +76,7 @@ export function Toolbar({
             placeholder={placeholder}
             className="flex-1 bg-transparent border-0 outline-none text-code text-text-1 placeholder:text-text-3 tabular"
           />
-          <span className="text-metadata text-text-3 opacity-70 tabular">
+          <span className="text-metadata text-text-3 tabular">
             {count.toString().padStart(2, "0")} results
           </span>
         </label>
@@ -97,14 +89,14 @@ export function Toolbar({
                 key={f}
                 type="button"
                 onClick={() => onFilter(f)}
-                className={`relative h-full px-4 py-3 text-nav transition-micro whitespace-nowrap ${
+                className={`relative h-full px-4 py-3 text-nav transition-micro whitespace-nowrap cursor-pointer ${
                   active ? "text-text-1" : "text-text-3 hover:text-text-1"
                 }`}
               >
                 {active && (
                   <span
                     aria-hidden="true"
-                    className="absolute left-3 right-3 top-0 h-px bg-text-1"
+                    className="absolute left-3 right-3 top-0 h-[2px] bg-signal"
                   />
                 )}
                 {f}
@@ -118,7 +110,7 @@ export function Toolbar({
 }
 
 export function SectionShell({ children }: { children: ReactNode }) {
-  return <div className="w-shell mx-auto px-6 md:px-10 lg:px-16 pb-24">{children}</div>;
+  return <div className="w-shell mx-auto px-4 sm:px-6 lg:px-8 pb-24">{children}</div>;
 }
 
 export function StageDot({ tone }: { tone: "success" | "warning" | "info" | "muted" }) {
