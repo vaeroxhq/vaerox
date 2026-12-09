@@ -14,7 +14,7 @@ export const Route = createFileRoute("/benchmarks/$slug")({
   },
   head: ({ loaderData }) => {
     const b = loaderData?.b;
-    const title = b ? `${b.code} · ${b.title} — Vaerox` : "Engineering validation — Vaerox";
+    const title = b ? `${b.code} · ${b.title} — VÆRØX` : "Engineering validation — VÆRØX";
     return {
       meta: [
         { title },

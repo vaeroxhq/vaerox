@@ -9,12 +9,12 @@ const FILTERS = ["All", "Accepted", "Proposed", "Superseded", "Deprecated", "Dra
 export const Route = createFileRoute("/architecture/")({
   head: () => ({
     meta: [
-      { title: "Architecture — Vaerox" },
+      { title: "Architecture — VÆRØX" },
       {
         name: "description",
         content: "Architecture Decision Records, system diagrams, sequence and dependency graphs.",
       },
-      { property: "og:title", content: "Architecture — Vaerox" },
+      { property: "og:title", content: "Architecture — VÆRØX" },
       {
         property: "og:description",
         content: "Architecture Decision Records, system diagrams, sequence and dependency graphs.",

@@ -17,9 +17,9 @@ export const Route = createFileRoute("/journal/$slug")({
     const e = loaderData?.entry;
     return {
       meta: [
-        { title: e ? `${e.title} — Vaerox Journal` : "Journal — Vaerox" },
+        { title: e ? `${e.title} — VÆRØX Journal` : "Journal — VÆRØX" },
         { name: "description", content: (e?.summary ?? "").slice(0, 160) },
-        { property: "og:title", content: e?.title ?? "Journal — Vaerox" },
+        { property: "og:title", content: e?.title ?? "Journal — VÆRØX" },
         { property: "og:description", content: (e?.summary ?? "").slice(0, 160) },
       ],
     };

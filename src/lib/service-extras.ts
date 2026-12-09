@@ -1,240 +1,226 @@
 /**
- * Service extras — the client-facing detail that turns a service page into
- * a real product surface: ideal clients, deliverables, typical timeline,
- * problems solved, and FAQs. Kept separate from the technical service
- * registry so both stay easy to maintain.
- *
- * Every service has a generic fallback; flagship services have specific
- * copy. The fallback is honest — it does not claim scope beyond what
- * VÆRØX actually delivers.
+ * Detailed page content for each of the 5 core GTM Systems Engineering services.
  */
 
 export type ServiceExtras = {
   problemsSolved: string[];
   idealClients: string[];
   deliverables: string[];
-  typicalTimeline: string;
+  safetyAndHandover: string[];
+  typicalScope: string;
   faqs: { q: string; a: string }[];
 };
 
-const GENERIC: ServiceExtras = {
-  problemsSolved: [
-    "Engineering capacity gap on a specific system or surface.",
-    "An existing prototype that needs to become a real, documented product.",
-    "A build the internal team could do — but not in the window available.",
-  ],
-  idealClients: [
-    "Startups building a first serious version of the product.",
-    "SMBs with real revenue and no in-house engineering studio.",
-    "Enterprise innovation teams that need to move outside procurement cycles.",
-  ],
-  deliverables: [
-    "Working software in a repository you own.",
-    "Architecture documentation, ADRs, and a written handover.",
-    "A deployment path and the operational glue to keep it running.",
-  ],
-  typicalTimeline:
-    "4–12 weeks depending on surface. Scoping conversation → written proposal → build → handover.",
-  faqs: [
-    {
-      q: "Can you start on an existing codebase?",
-      a: "Yes — most engagements are additions to an existing system. The first week is spent reading and writing an assessment before any code changes.",
-    },
-    {
-      q: "Do you provide ongoing maintenance?",
-      a: "Yes, as a separate engagement. Fractional retainer for continued work; fixed-price for scoped follow-ups.",
-    },
-    {
-      q: "How is the work priced?",
-      a: "Fixed price for well-scoped work; capped time-and-materials for research-flavored engagements. The proposal makes the choice explicit.",
-    },
-  ],
-};
-
-const OVERRIDES: Record<string, Partial<ServiceExtras>> = {
-  "ai-agents": {
+const EXTRAS: Record<string, ServiceExtras> = {
+  "gtm-systems-audit": {
     problemsSolved: [
-      "Prompt-in-a-Python-script prototypes that need to become durable, testable agent systems.",
-      "Agents that hallucinate because they call unstructured tools or read unstructured context.",
-      "Teams that cannot ship LLM features because evaluation is ad-hoc and regressions are invisible.",
+      "Your team is paying for multiple prospecting and outbound tools that still require manual CSV exports.",
+      "Founders or early AEs spend hours every week researching accounts that turn out to be poor ICP fits.",
+      "CRM stages, contact records, and outbound activity are out of sync, making pipeline review guesswork.",
+      "You want to introduce AI research or automation without creating spam or unmaintainable scripts.",
     ],
     idealClients: [
-      "SaaS teams with a working LLM prototype that needs to survive production.",
-      "Ops teams automating knowledge work where errors are expensive.",
-      "Founders building an AI-native product surface with real users.",
+      "Seed and Series A founders running founder-led sales who know their current workflow is leaking hours.",
+      "Small B2B SaaS, AI, or DevTools GTM teams preparing to scale outbound beyond ad-hoc spreadsheets.",
+      "Head of Growth or RevOps leads inheriting fragmented enrichment tables, sequencers, and CRM rules.",
     ],
     deliverables: [
-      "Typed agent runtime with tool contracts and durable state.",
-      "Evaluation harness with regression fixtures and cost tracking.",
-      "Human-in-the-loop review surface where the domain requires it.",
-      "Runbooks and observability for on-call.",
+      "Written diagnostic of your current ICP criteria, data sources, outbound motion, and CRM state.",
+      "Tool-stack and data-quality assessment highlighting redundant spend, missing provenance, and sync gaps.",
+      "Prioritised implementation roadmap separating quick fixes from foundational infrastructure builds.",
+      "Proposed target system architecture diagram covering data flow, review gates, and CRM ownership.",
     ],
-    typicalTimeline: "6–12 weeks for a first production agent. Prototype in weeks 1–2.",
+    safetyAndHandover: [
+      "Clear inventory of existing suppression lists, opt-out handling, and sender domain hygiene risks.",
+      "Vendor-neutral recommendations — we tell you what to keep, what to simplify, and what to cut.",
+      "Full architectural brief owned by your team whether you build internally or engage VÆRØX for implementation.",
+    ],
+    typicalScope:
+      "Fixed-scope diagnostic engagement. Scoped to your current tool count, ICP complexity, and CRM footprint.",
     faqs: [
       {
-        q: "Which model providers do you use?",
-        a: "OpenAI, Anthropic, Gemini — chosen per capability and per cost, not per allegiance. Provider swap is designed in.",
+        q: "Do we need to migrate off Clay, Apollo, or our CRM before an audit?",
+        a: "No. The audit inspects what you already run. The goal is to diagnose bottlenecks in your actual workflow before adding or replacing tools.",
       },
       {
-        q: "Do you build on LangGraph or your own runtime?",
-        a: "LangGraph where its graph model earns its keep; a smaller custom runtime where it doesn't. The choice is per-project.",
+        q: "What do we walk away with if we implement the roadmap ourselves?",
+        a: "A complete written diagnostic, workflow diagrams, data-model recommendations, and a sequenced build plan your own engineers or RevOps team can execute directly.",
       },
       {
-        q: "How do you handle evaluation?",
-        a: "Every agent ships with a fixture set and a scoring harness before it ships with a UI. Regressions are visible in CI.",
+        q: "How does an audit turn into an implementation build?",
+        a: "If you want VÆRØX to build the recommended workflows, the audit architecture becomes the exact blueprint for a fixed-scope implementation or fractional engagement.",
       },
     ],
   },
-  "workflow-automation": {
+  "account-intelligence-enrichment": {
     problemsSolved: [
-      "Multi-step business processes that live in fragile scripts and glue code.",
-      "AI-assisted workflows that fail in partial, unreviewable ways.",
-      "Approval flows that route through email because there's no tool for the shape of the process.",
+      "Generic lead lists pulled from directories contain irrelevant companies, wrong roles, and stale domains.",
+      "Reps waste time manually opening company websites, job boards, and LinkedIn to qualify each prospect.",
+      "Enrichment pipelines overwrite clean data or lack source links, leaving teams unsure where a fact came from.",
+      "Bounce rates rise because emails are guessed or unverified prior to outreach.",
     ],
     idealClients: [
-      "Operations teams whose weekly work is repetitive knowledge work.",
-      "SaaS platforms that need first-class background workflows.",
-      "Companies replacing brittle Zapier / no-code chains.",
+      "AI, DevTools, and B2B SaaS teams selling to specific technical or operational buyer personas.",
+      "Founder-led sales teams that prefer 50 deeply researched target accounts over 5,000 unverified contacts.",
+      "Agencies and RevOps consultants needing reliable Python or Clay enrichment pipelines for client accounts.",
     ],
     deliverables: [
-      "Durable workflow runtime with typed steps and typed retries.",
-      "Approval surfaces where humans belong in the loop.",
-      "Observability, replay, and step-level audit logging.",
+      "Automated account discovery pipelines anchored to verifiable buying signals (hiring, product, funding, stack).",
+      "Structured company and decision-maker research briefs with source URLs attached to each claim.",
+      "Multi-source enrichment waterfall with domain/MX checks, email verification, and deduplication.",
+      "Explicit confidence scoring and provenance fields synced cleanly into your target table or CRM.",
     ],
-    typicalTimeline: "4–10 weeks depending on step count and approval complexity.",
+    safetyAndHandover: [
+      "Every enriched field carries source provenance and timestamp metadata so teams can verify claims.",
+      "Deduplication and suppression checks prevent re-targeting existing customers, active opportunities, or opt-outs.",
+      "Respects provider rate limits and platform terms — no deceptive scraping or unsupported bypasses.",
+    ],
+    typicalScope: "Fixed-scope pipeline build or part of a broader GTM architecture engagement.",
     faqs: [
       {
-        q: "Temporal, Prefect, or something custom?",
-        a: "Temporal-style semantics on the smallest runtime that fits — often embedded rather than a separate cluster.",
+        q: "Can this plug into Clay or run as standalone Python pipelines?",
+        a: "Both. We build in Clay where its table and waterfall UX makes sense for your team, and write custom Python services where deterministic parsing, lower API overhead, or deeper research logic is needed.",
       },
       {
-        q: "Can workflows call our existing APIs?",
-        a: "Yes. Existing services are wrapped as typed steps; workflows never own business logic that already lives elsewhere.",
+        q: "How do you prevent LLM hallucinations in company research?",
+        a: "Research prompts are restricted to fetched source text (websites, job posts, RSS/API records) and required to store the source URL and extracted evidence alongside any summary.",
+      },
+      {
+        q: "What happens if an email cannot be verified cleanly?",
+        a: "Unverified or low-confidence records are flagged and held out of email execution queues rather than guessed blindly.",
       },
     ],
   },
-  "mcp-development": {
+  "outbound-systems-personalization": {
     problemsSolved: [
-      "Internal systems that LLMs need to call, safely and auditably.",
-      "Overly-broad API surfaces exposed to agents that then call the wrong thing.",
-      "MCP integrations that lack authorisation, rate-limiting, and audit trails.",
+      "Cold outreach reads like obvious AI mail-merge templates with superficial first-line compliments.",
+      "Fully automated sending blasts unreviewed copy that hurts brand credibility and inbox placement.",
+      "Follow-ups slip through the cracks and replies are scattered across inboxes without clear classification.",
+      "Teams struggle to tell which signals or message angles actually generate meaningful conversations.",
     ],
     idealClients: [
-      "Enterprises exposing internal capability to LLM-driven copilots.",
-      "SaaS platforms building an official MCP surface for their product.",
-      "Teams standardising agent access to internal tools.",
+      "Technical founders and early GTM leaders who care deeply about reputation in a tight ICP market.",
+      "B2B startups wanting AI to do the research and first-draft prep while humans keep final sign-off.",
+      "Teams transitioning from manual one-off outreach to a repeatable, reviewable outbound system.",
     ],
     deliverables: [
-      "Typed MCP server with scoped capabilities and auth.",
-      "Audit log of every capability invocation.",
-      "Rate-limiting, quota, and abuse controls.",
+      "Signal-to-draft pipeline connecting account intelligence directly to structured messaging rubrics.",
+      "Human-in-the-loop review interface or queue where team members approve, edit, or reject drafts before send.",
+      "Email and LinkedIn workflow preparation with strict per-day pacing, suppression checks, and opt-out handling.",
+      "Reply classification, follow-up task routing, and campaign tracking tied back to your CRM.",
     ],
-    typicalTimeline: "3–8 weeks depending on capability surface size.",
+    safetyAndHandover: [
+      "No autonomous cold-blast marketing: human approval gates are built into critical outbound steps.",
+      "Deliverability-aware architecture covering SPF/DKIM/DMARC verification checklists, rate limits, and bounce handling.",
+      "Built to align with relevant provider terms and applicable privacy and commercial email regulations.",
+    ],
+    typicalScope:
+      "Fixed-scope outbound system build, often paired with Account Intelligence and CRM integration.",
     faqs: [
       {
-        q: "Does the MCP server run on our infrastructure?",
-        a: "Yes — the deliverable is a service you deploy. VÆRØX does not host your data path.",
+        q: "Does VÆRØX send emails automatically without anyone reading them?",
+        a: "No. Our default architecture uses AI to gather context and draft candidates, while a person reviews and approves target accounts and messaging before sending.",
       },
       {
-        q: "Can we start with read-only capabilities?",
-        a: "Recommended. Read-only surface first, write capabilities added once the audit and authorisation surface is in place.",
+        q: "Which outbound tools do you integrate with?",
+        a: "We work with Smartlead, Instantly, HubSpot, Attio, or custom SMTP/review queues depending on your stack and volume.",
+      },
+      {
+        q: "Can you guarantee reply rates or booked meetings?",
+        a: "No honest engineering partner can guarantee prospect behaviour. We guarantee clean architecture, verified targeting logic, inspectable drafts, and reliable tracking so you can iterate on real signal.",
       },
     ],
   },
-  "saas-product": {
+  "crm-revops-automation": {
     problemsSolved: [
-      "Founders who have validated a wedge and need a real v1, not a Figma clickable.",
-      "Existing products stuck between MVP hackery and a proper multi-tenant architecture.",
-      "Teams that need auth, billing, tenancy, and admin to be right on day one.",
+      "Leads, enrichment notes, and outbound replies sit in separate tools instead of the CRM.",
+      "Duplicate company and contact records break attribution and confuse reps during follow-up.",
+      "Manual data entry causes CRM pipelines to go stale within weeks.",
+      "Leadership lacks a clear, trustworthy view of pipeline movement and outbound performance.",
     ],
     idealClients: [
-      "Pre-seed and seed startups with a clear ICP and design partners lined up.",
-      "Post-PMF products rebuilding for enterprise tier.",
-      "Founders replacing a no-code stack with something they own.",
+      "Seed–Series A startups using HubSpot, Attio, or Pipedrive that need clean technical plumbing.",
+      "RevOps leads and founders tired of fragile no-code zaps failing silently without logs or retries.",
+      "Growth consultancies needing reliable webhook and API middleware for client CRM environments.",
     ],
     deliverables: [
-      "Multi-tenant application with auth, billing, and audit built in.",
-      "Design system and product frontend built to be extended.",
-      "Deployment pipeline, environments, and observability.",
-      "Handover documentation and a first-90-days runbook.",
+      "Bi-directional integrations between enrichment/outbound tools and HubSpot, Attio, or Pipedrive.",
+      "Deterministic lead routing, duplicate detection rules, and automated task creation for follow-ups.",
+      "Reply classification and status syncing with full audit logs and failure handling.",
+      "Clean operational reporting views backed by consistent CRM stage and source definitions.",
     ],
-    typicalTimeline: "8–16 weeks to a real v1. Working slice in weeks 3–4.",
+    safetyAndHandover: [
+      "Idempotent webhook and API handlers so retries never create duplicate records or double-tasks.",
+      "Field-level ownership rules so automated enrichment never overwrites manual AE/founder notes.",
+      "Complete schema documentation and runbooks handed over in your team's repository.",
+    ],
+    typicalScope: "Fixed-scope integration build or ongoing fractional maintenance.",
     faqs: [
       {
-        q: "Can you build against Lovable Cloud / Supabase / our own Postgres?",
-        a: "All of the above. Data model and hosting are chosen per project, not per template.",
+        q: "Which CRMs do you support?",
+        a: "HubSpot, Attio, and Pipedrive are primary targets, along with custom PostgreSQL or internal operational databases.",
       },
       {
-        q: "Do you handle billing integration?",
-        a: "Yes — Stripe or Paddle, instrumented from day one so revenue and usage are visible in the admin surface.",
+        q: "Do we need to replace our CRM to work with VÆRØX?",
+        a: "No. Unless your current CRM actively blocks your workflow, we integrate with and clean up the system your team already operates.",
+      },
+      {
+        q: "How do you prevent automation from overwriting manual rep edits?",
+        a: "We define explicit field-ownership rules and provenance timestamps so automated syncs only populate empty or automation-owned fields.",
       },
     ],
   },
-  dashboards: {
+  "fractional-gtm-engineering": {
     problemsSolved: [
-      "Executives making decisions from spreadsheets no one trusts.",
-      "Operational teams with data everywhere and answers nowhere.",
-      "Product surfaces that need embedded analytics for customers.",
+      "You need senior technical GTM execution every week, but hiring a full-time GTM engineer isn't justified yet.",
+      "Existing Clay tables, Python scrapers, and CRM webhooks break quietly when APIs or ICP rules change.",
+      "Product positioning evolves faster than static outbound playbooks can keep up.",
+      "You want continuous system improvements without managing multiple freelancers.",
     ],
     idealClients: [
-      "SMBs with real operational data and no BI team.",
-      "SaaS products embedding analytics for customers.",
-      "FinOps, ops, and revenue teams that need daily decision surfaces.",
+      "Seed and Series A companies with an active outbound/GTM motion that needs steady technical iteration.",
+      "Technical founders who want an engineering peer owning GTM data, outbound tooling, and RevOps plumbing.",
+      "Boutique B2B growth or outbound agencies seeking an embedded technical implementation partner.",
     ],
     deliverables: [
-      "Query-defined metrics with visible source SQL.",
-      "Freshness indicators, drilldowns to source rows, exportable slices.",
-      "Access control, saved views, and audit logging.",
+      "Ongoing development of new signal sources, enrichment workflows, and AI research pipelines.",
+      "Continuous maintenance and monitoring of CRM syncs, webhooks, and outbound infrastructure.",
+      "Iteration on scoring models, drafting rubrics, and reporting based on live campaign feedback.",
+      "Up-to-date technical documentation, version-controlled code, and clean team handover at any point.",
     ],
-    typicalTimeline: "3–8 weeks. Working slice by week 2.",
+    safetyAndHandover: [
+      "Everything is built inside your repositories, cloud accounts, and tool workspaces — zero vendor lock-in.",
+      "Weekly written summaries of changes shipped, issues resolved, and next technical priorities.",
+      "Clean exit and handover documentation built in from day one.",
+    ],
+    typicalScope:
+      "Ongoing monthly retainer scoped to an agreed weekly engineering capacity and backlog.",
     faqs: [
       {
-        q: "DuckDB, Postgres, or a warehouse?",
-        a: "Chosen per shape of data. DuckDB for research-scale, Postgres for operational, warehouses only where they earn their keep.",
+        q: "How is Fractional GTM Engineering different from a marketing agency?",
+        a: "Agencies typically sell managed copywriting or lead lists inside their own black-box tools. VÆRØX acts as your technical operator — engineering data pipelines, integrations, and workflows inside systems you own.",
       },
       {
-        q: "Can we own the dashboards after handover?",
-        a: "Yes — the entire stack is code in your repo. Nothing runs on VÆRØX infrastructure.",
-      },
-    ],
-  },
-  "computer-vision": {
-    problemsSolved: [
-      "Vision prototypes that work on demo data and collapse on real distributions.",
-      "Datasets without versioning, evaluation without per-slice metrics.",
-      "Models deployed without a failure gallery or fallback path.",
-    ],
-    idealClients: [
-      "Healthcare, agriculture, manufacturing, and industrial-inspection teams.",
-      "Product teams adding vision features to existing software.",
-      "Research groups needing production-quality engineering around a working model.",
-    ],
-    deliverables: [
-      "Versioned dataset pipeline with augmentation strategy documented.",
-      "Training and evaluation harness with per-slice metrics and confusion matrices.",
-      "Deployment pipeline (ONNX or native) with a documented failure gallery.",
-    ],
-    typicalTimeline: "6–14 weeks depending on data readiness.",
-    faqs: [
-      {
-        q: "Can you work with our existing dataset?",
-        a: "Yes. Assessment starts with a dataset audit — labels, distributions, and known biases — before any modelling.",
+        q: "Do we own all code and workflows created during a retainer?",
+        a: "Yes. All Python services, prompts, schemas, and configurations live in your repositories and accounts.",
       },
       {
-        q: "PyTorch or something else?",
-        a: "PyTorch by default; ONNX for portability. Model choice follows the eval, not the fashion.",
+        q: "Can we start with a GTM Systems Audit before moving to fractional support?",
+        a: "Yes — starting with a GTM Systems Audit is the cleanest way to establish priorities before committing to ongoing engineering.",
       },
     ],
   },
 };
 
 export function getServiceExtras(slug: string): ServiceExtras {
-  const o = OVERRIDES[slug] ?? {};
-  return {
-    problemsSolved: o.problemsSolved ?? GENERIC.problemsSolved,
-    idealClients: o.idealClients ?? GENERIC.idealClients,
-    deliverables: o.deliverables ?? GENERIC.deliverables,
-    typicalTimeline: o.typicalTimeline ?? GENERIC.typicalTimeline,
-    faqs: o.faqs ?? GENERIC.faqs,
-  };
+  return (
+    EXTRAS[slug] ?? {
+      problemsSolved: ["Fragmented prospecting tools and manual account research workflows."],
+      idealClients: ["Seed–Series A AI, DevTools, and B2B SaaS teams."],
+      deliverables: ["Documented GTM workflows integrated into your existing stack."],
+      safetyAndHandover: ["Source provenance, human approval gates, and full team ownership."],
+      typicalScope: "Scoped around your current workflow and stack.",
+      faqs: [],
+    }
+  );
 }

@@ -1,74 +1,86 @@
 import { createFileRoute } from "@tanstack/react-router";
 import { BlueprintOverlay } from "@/components/home/blueprint-overlay";
 import { Hero } from "@/components/home/hero";
+import { ProblemSection } from "@/components/home/problem-section";
 import { ServicesPreview } from "@/components/home/services-preview";
-import { ProjectGrid } from "@/components/home/project-grid";
+import { GtmPipelineDiagram } from "@/components/home/gtm-pipeline-diagram";
 import { WhyVaerox } from "@/components/home/why-vaerox";
+import { FeaturedWork } from "@/components/home/featured-work";
+import { ProcessPreview } from "@/components/home/process-preview";
+import { FaqSection } from "@/components/home/faq-section";
 import { CtaBlock } from "@/components/home/cta-block";
 import { SectionRule } from "@/components/home/primitives";
+import { BRAND } from "@/lib/gtm-data";
 
 export const Route = createFileRoute("/")({
   head: () => ({
     meta: [
       {
-        title: "Vaerox — AI & Software Engineering Studio | Production AI Agents & Custom Software",
+        title: "VÆRØX — GTM Systems Engineering Studio | Account Intelligence, Outbound & RevOps",
       },
       {
         name: "description",
         content:
-          "Vaerox is an independent AI & software engineering studio building production-grade AI agents, SaaS products, internal tools, backend platforms, and workflow automation for startups, SMBs, and enterprises. Based in IST timezone, remote worldwide, typical response within 24 hours.",
+          "VÆRØX is a founder-led GTM Systems Engineering studio. We build account intelligence, signal-led prospecting, human-reviewed outbound, and CRM workflows for Seed–Series A AI, DevTools, and B2B SaaS teams.",
       },
-      { property: "og:title", content: "Vaerox — AI & Software Engineering Studio" },
+      {
+        property: "og:title",
+        content: "VÆRØX — GTM Systems Engineering Studio",
+      },
       {
         property: "og:description",
         content:
-          "Modern software systems, engineered end-to-end. AI agents, SaaS, internal tools, backend platforms, automation.",
+          "Turn scattered prospecting into a GTM system your team owns. Account intelligence, personalized outbound, and CRM automation for early-stage B2B teams.",
       },
-      { name: "og:type", content: "website" },
+      { property: "og:type", content: "website" },
+      { property: "og:url", content: BRAND.domain },
       { name: "twitter:card", content: "summary" },
-      { name: "twitter:title", content: "Vaerox — AI & Software Engineering Studio" },
+      { name: "twitter:title", content: "VÆRØX — GTM Systems Engineering Studio" },
+      {
+        name: "twitter:description",
+        content:
+          "Your revenue motion deserves better infrastructure. Account intelligence, outbound systems, and RevOps automation.",
+      },
       {
         name: "keywords",
         content:
-          "AI agents, LLM applications, custom software, SaaS development, backend engineering, workflow automation, AI engineering studio",
+          "GTM engineering studio, GTM engineering services, GTM automation for startups, B2B outbound systems, account intelligence and enrichment, AI-powered prospect research, CRM automation for startups, RevOps automation, fractional GTM engineer",
       },
     ],
+    links: [{ rel: "canonical", href: BRAND.domain }],
   }),
   component: Index,
 });
 
-/**
- * Home — five sections, each with a distinct purpose.
- * Hero (identity) → Services (what) → Projects (what we've built)
- * → Why (standards) → Contact (start).
- * Industries, engagements, principles, graph, and notes previews
- * were removed because they duplicate their own pages.
- *
- * Layout: Adaptive container scales 90vw (clamped 1024–1280px) for
- * visual consistency across all desktop resolutions (1366–3440px).
- * Padding is fixed at px-8 for all desktops, only adjusts on tablet/mobile.
- *
- * Strategy: Not a fluid layout. Each resolution should look like a perfectly
- * scaled version of Screenshot A (2560×1600). Typography uses reduced vw% to
- * minimize scaling differences across desktop resolutions.
- */
 function Index() {
   return (
     <div className="bg-canvas text-text-1 relative overflow-hidden">
       <BlueprintOverlay />
-      <div className="relative w-adaptive mx-auto px-8 md:px-10 lg:px-8">
+      <div className="relative w-shell mx-auto px-4 sm:px-6 lg:px-8 pb-16">
         <Hero />
 
-        <SectionRule label="§02 · Services" />
+        <SectionRule label="§02 · The Problem" />
+        <ProblemSection />
+
+        <SectionRule label="§03 · What We Build" />
         <ServicesPreview />
 
-        <SectionRule label="§03 · Projects" />
-        <ProjectGrid />
+        <SectionRule label="§04 · System Workflow" />
+        <GtmPipelineDiagram />
 
-        <SectionRule label="§04 · Standards" />
+        <SectionRule label="§05 · Why VÆRØX" />
         <WhyVaerox />
 
-        <SectionRule label="§05 · Contact" />
+        <SectionRule label="§06 · Featured Work" />
+        <FeaturedWork />
+
+        <SectionRule label="§07 · Process" />
+        <ProcessPreview />
+
+        <SectionRule label="§08 · FAQ" />
+        <FaqSection />
+
+        <SectionRule label="§09 · Contact" />
         <CtaBlock />
       </div>
     </div>
