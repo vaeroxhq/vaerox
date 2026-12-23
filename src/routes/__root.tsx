@@ -85,7 +85,9 @@ function ErrorComponent({ error, reset }: { error: Error; reset: () => void }) {
 
 const ORG_SCHEMA = {
   "@context": "https://schema.org",
-  "@type": "ProfessionalService",
+  "@type": "Organization",
+  alternateName: ["VAEROX", "VAERØX"],
+  logo: BRAND.domain + "/vaerox-mark.png",
   name: BRAND.name,
   url: BRAND.domain,
   email: BRAND.email,
@@ -114,7 +116,7 @@ export const Route = createRootRouteWithContext<{ queryClient: QueryClient }>()(
           "Your revenue motion deserves better infrastructure. Account intelligence, personalized outbound, and CRM automation built to own.",
       },
       { property: "og:type", content: "website" },
-      { property: "og:url", content: BRAND.domain },
+
       { property: "og:image", content: `${BRAND.domain}/vaerox-mark.png` },
       { name: "twitter:card", content: "summary" },
       { name: "twitter:title", content: "VÆRØX — GTM Systems Engineering Studio" },
@@ -131,11 +133,12 @@ export const Route = createRootRouteWithContext<{ queryClient: QueryClient }>()(
       { rel: "icon", type: "image/png", sizes: "32x32", href: "/favicon-32x32.png" },
       { rel: "icon", type: "image/png", sizes: "16x16", href: "/favicon-16x16.png" },
       { rel: "apple-touch-icon", href: "/apple-touch-icon.png" },
-      { rel: "preconnect", href: "https://fonts.googleapis.com" },
-      { rel: "preconnect", href: "https://fonts.gstatic.com", crossOrigin: "anonymous" },
       {
-        rel: "stylesheet",
-        href: "https://fonts.googleapis.com/css2?family=Geist:wght@400;500;600&family=IBM+Plex+Mono:wght@400;500&display=swap",
+        rel: "preload",
+        href: "/fonts/geist/geist-latin-wght-normal.woff2",
+        as: "font",
+        type: "font/woff2",
+        crossOrigin: "anonymous",
       },
       { rel: "stylesheet", href: appCss },
     ],
@@ -153,10 +156,23 @@ export const Route = createRootRouteWithContext<{ queryClient: QueryClient }>()(
 });
 
 function RootShell({ children }: { children: ReactNode }) {
+  const state = useRouterState();
+  const path = state.location.pathname.replace(/\/+$/, "") || "/";
+  const url = BRAND.domain + path;
+  const matches = state.matches;
+  const hasCanonical = matches.some((m) => m.links?.some((l) => l?.rel === "canonical"));
+  const hasOg = matches.some((m) =>
+    m.meta?.some((v) => v && "property" in v && v.property === "og:url"),
+  );
+
   return (
     <html lang="en" className="dark">
       <head>
         <HeadContent />
+        {state.statusCode === 200 && path !== "/search" && !hasCanonical && (
+          <link rel="canonical" href={url} />
+        )}
+        {!hasOg && <meta property="og:url" content={url} />}
       </head>
       <body>
         {children}
@@ -169,6 +185,18 @@ function RootShell({ children }: { children: ReactNode }) {
 function RootComponent() {
   const { queryClient } = Route.useRouteContext();
   const routerState = useRouterState();
+  const page = routerState.location.pathname;
+  useEffect(() => {
+    const emit = (event: string) =>
+      window.dispatchEvent(new CustomEvent("vaerox:metric", { detail: { page, event } }));
+    emit(page.startsWith("/services/") ? "service_view" : "page_view");
+    function click(e: MouseEvent) {
+      const href = e.target instanceof Element ? e.target.closest("a")?.getAttribute("href") : null;
+      if (href?.startsWith("/contact")) emit("brief_cta");
+    }
+    document.addEventListener("click", click);
+    return () => document.removeEventListener("click", click);
+  }, [page]);
 
   return (
     <QueryClientProvider client={queryClient}>
@@ -187,7 +215,7 @@ function RootComponent() {
             <main
               id="main-content"
               key={routerState.location.pathname}
-              className="flex-1 animate-page-in"
+              className="flex-1"
             >
               <Outlet />
             </main>

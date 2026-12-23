@@ -183,11 +183,11 @@ function RevRow({
 }) {
   return (
     <li
-      className={`grid grid-cols-[110px_1fr_140px] gap-4 items-baseline px-4 py-3 ${last ? "" : "hairline-b"}`}
+      className={`grid grid-cols-1 sm:grid-cols-[110px_1fr_140px] gap-4 items-baseline px-4 py-3 ${last ? "" : "hairline-b"}`}
     >
       <span className="text-label text-text-2 tabular">{at}</span>
       <span className="text-body-m text-text-2">{note}</span>
-      <span className="text-metadata text-text-3 text-right">{who}</span>
+      <span className="text-metadata text-text-3 sm:text-right">{who}</span>
     </li>
   );
 }

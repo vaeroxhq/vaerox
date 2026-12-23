@@ -7,6 +7,7 @@ import { allEntities, KIND_LABEL, type Entity, type EntityKind } from "@/lib/gra
 export const Route = createFileRoute("/search")({
   head: () => ({
     meta: [
+      { name: "robots", content: "noindex, follow" },
       { title: "Search — VÆRØX" },
       { name: "description", content: "Universal search across every documented VÆRØX entity." },
     ],

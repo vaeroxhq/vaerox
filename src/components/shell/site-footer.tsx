@@ -123,14 +123,6 @@ export function SiteFooter() {
           </div>
         </div>
 
-        {/* Studio Metadata Strip */}
-        <div className="mt-px grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-px bg-line-1 hairline">
-          <FootCell label="Studio" value="VÆRØX · Founder-Led" />
-          <FootCell label="Positioning" value="GTM Systems Engineering" />
-          <FootCell label="Primary ICP" value="Seed–Series A B2B" />
-          <FootCell label="Contact" value={BRAND.email} />
-        </div>
-
         {/* Bottom Legal & Brand Row */}
         <div className="pt-6 mt-6 hairline-t flex flex-col sm:flex-row items-start sm:items-center justify-between gap-4">
           <p className="text-caption text-text-3">
@@ -146,14 +138,5 @@ export function SiteFooter() {
         </div>
       </div>
     </footer>
-  );
-}
-
-function FootCell({ label, value }: { label: string; value: string }) {
-  return (
-    <div className="bg-canvas px-4 py-3 flex items-baseline justify-between gap-4">
-      <span className="text-overline text-text-3">{label}</span>
-      <span className="text-label text-text-2 tabular truncate">{value}</span>
-    </div>
   );
 }

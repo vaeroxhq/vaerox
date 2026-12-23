@@ -6,14 +6,26 @@ import { BRAND } from "@/lib/gtm-data";
 import { PageHeader, SectionShell } from "@/components/section/section-bits";
 import { Breadcrumbs } from "@/components/doc/breadcrumbs";
 
+const checks: Record<string, string> = {
+  "gtm-systems-audit":
+    "Share a redacted export and routing rules. Trace one missed handoff together. Accept the audit when each finding has evidence, an owner and a repeatable check. Repairs are scoped separately.",
+  "account-intelligence-enrichment":
+    "Bring target criteria and exclusions. Replay a duplicate and a missing source. Expect one account, a dated evidence link for each claim and unresolved fields marked unknown. A valid domain cannot verify a mailbox.",
+  "outbound-systems-personalization":
+    "Supply approved messaging and suppression rules. Test an excluded domain and an unsupported claim. The first must be blocked and the second held for review. Draft approval cannot guarantee delivery.",
+  "crm-revops-automation":
+    "Provide a field map and sandbox records. Replay one event twice and simulate a failed write. Expect one update, preserved ownership and a recoverable error. Historical cleanup needs separate rules.",
+  "fractional-gtm-engineering":
+    "Share the backlog, owners and access boundaries. Agree on one release per trial scope. A teammate should be able to run and roll back the change from the handover notes. Support hours are agreed separately.",
+};
 export const Route = createFileRoute("/services/$slug")({
   loader: ({ params }): Service => {
     const legacyTarget = LEGACY_SERVICE_REDIRECTS[params.slug];
     if (legacyTarget) {
       if (legacyTarget.startsWith("/")) {
-        throw redirect({ to: legacyTarget as "/services" });
+        throw redirect({ statusCode: 301, to: legacyTarget as "/services" });
       }
-      throw redirect({ to: "/services/$slug", params: { slug: legacyTarget } });
+      throw redirect({ statusCode: 301, to: "/services/$slug", params: { slug: legacyTarget } });
     }
     const svc = findService(params.slug);
     if (!svc) throw notFound();
@@ -22,7 +34,9 @@ export const Route = createFileRoute("/services/$slug")({
   head: ({ loaderData }) => ({
     meta: loaderData
       ? [
-          { title: `${loaderData.name} (${loaderData.code}) — VÆRØX` },
+          {
+            title: `${loaderData.slug === "fractional-gtm-engineering" ? "Fractional GTM Engineer for SaaS Teams" : loaderData.slug === "crm-revops-automation" ? "CRM & RevOps Automation for Startups" : loaderData.name} — VÆRØX`,
+          },
           { name: "description", content: loaderData.overview },
           { property: "og:title", content: `${loaderData.name} — VÆRØX` },
           { property: "og:description", content: loaderData.tagline },
@@ -132,6 +146,12 @@ function ServiceDetail() {
             <NumberedList items={ex.idealClients} prefix="IC" />
           </Block>
 
+          <Block heading="Pilot inputs and acceptance checks">
+            <p className="text-body-s text-text-2">{checks[s.slug]}</p>
+            <a className="text-signal underline" href="/journal">
+              Explore implementation guides
+            </a>
+          </Block>
           <Block heading="Concrete Deliverables">
             <NumberedList items={ex.deliverables} prefix="DL" />
           </Block>

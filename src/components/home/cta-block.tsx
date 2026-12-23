@@ -10,7 +10,7 @@ export function CtaBlock() {
     <section className="py-12 md:py-16">
       <div className="hairline bg-surface/50 p-8 md:p-12 flex flex-col lg:flex-row lg:items-end justify-between gap-8">
         <div className="max-w-[680px]">
-          <span className="text-overline text-signal">§09 · Next Step</span>
+          <span className="text-overline text-signal">04 / Contact</span>
           <h2 className="mt-3 text-heading-xl text-text-1 text-balance">
             Build a better system for finding your next customers.
           </h2>

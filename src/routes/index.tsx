@@ -1,15 +1,7 @@
 import { createFileRoute } from "@tanstack/react-router";
-import { BlueprintOverlay } from "@/components/home/blueprint-overlay";
 import { Hero } from "@/components/home/hero";
-import { ProblemSection } from "@/components/home/problem-section";
-import { ServicesPreview } from "@/components/home/services-preview";
-import { GtmPipelineDiagram } from "@/components/home/gtm-pipeline-diagram";
-import { WhyVaerox } from "@/components/home/why-vaerox";
-import { FeaturedWork } from "@/components/home/featured-work";
-import { ProcessPreview } from "@/components/home/process-preview";
 import { FaqSection } from "@/components/home/faq-section";
 import { CtaBlock } from "@/components/home/cta-block";
-import { SectionRule } from "@/components/home/primitives";
 import { BRAND } from "@/lib/gtm-data";
 
 export const Route = createFileRoute("/")({
@@ -54,35 +46,10 @@ export const Route = createFileRoute("/")({
 
 function Index() {
   return (
-    <div className="bg-canvas text-text-1 relative overflow-hidden">
-      <BlueprintOverlay />
-      <div className="relative w-shell mx-auto px-4 sm:px-6 lg:px-8 pb-16">
-        <Hero />
-
-        <SectionRule label="§02 · The Problem" />
-        <ProblemSection />
-
-        <SectionRule label="§03 · What We Build" />
-        <ServicesPreview />
-
-        <SectionRule label="§04 · System Workflow" />
-        <GtmPipelineDiagram />
-
-        <SectionRule label="§05 · Why VÆRØX" />
-        <WhyVaerox />
-
-        <SectionRule label="§06 · Featured Work" />
-        <FeaturedWork />
-
-        <SectionRule label="§07 · Process" />
-        <ProcessPreview />
-
-        <SectionRule label="§08 · FAQ" />
-        <FaqSection />
-
-        <SectionRule label="§09 · Contact" />
-        <CtaBlock />
-      </div>
+    <div className="vx-home w-shell mx-auto px-4 sm:px-6 lg:px-8">
+      <Hero />
+      <FaqSection />
+      <CtaBlock />
     </div>
   );
 }

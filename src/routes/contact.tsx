@@ -161,6 +161,9 @@ function ContactPage() {
     ].join("\n");
 
     const mailtoHref = `mailto:${BRAND.email}?subject=${encodeURIComponent(subject)}&body=${encodeURIComponent(body)}`;
+    window.dispatchEvent(
+      new CustomEvent("vaerox:metric", { detail: { page: "/contact", event: "brief_prepared" } }),
+    );
     setPreparedMailto({ href: mailtoHref, subject, body });
     setCopied(false);
 
@@ -314,7 +317,7 @@ function ContactPage() {
                 className="inline-flex items-center justify-center gap-2 px-6 py-3.5 rounded-sm bg-signal text-signal-ink hover:bg-signal-hover text-button transition-micro cursor-pointer"
               >
                 <Send className="w-4 h-4" aria-hidden="true" />
-                <span>Prepare & Open Email Brief</span>
+                <span>Open email draft</span>
               </button>
 
               <span className="text-caption text-text-3 flex items-center gap-1.5">
@@ -332,7 +335,9 @@ function ContactPage() {
             >
               <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3">
                 <div>
-                  <div className="text-overline text-signal">Email Brief Ready</div>
+                  <div className="text-overline text-signal">
+                    Draft ready. Send it in your email app. Nothing has been sent here.
+                  </div>
                   <p className="mt-1 text-body-s text-text-1">
                     Your brief has been formatted for{" "}
                     <span className="font-mono">{BRAND.email}</span>. If your mail app didn&apos;t

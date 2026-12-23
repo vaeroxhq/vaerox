@@ -27,6 +27,7 @@ import { Route as IndexRouteImport } from './routes/index'
 import { Route as ServicesIndexRouteImport } from './routes/services.index'
 import { Route as ResearchIndexRouteImport } from './routes/research.index'
 import { Route as ProjectsIndexRouteImport } from './routes/projects.index'
+import { Route as JournalIndexRouteImport } from './routes/journal.index'
 import { Route as BenchmarksIndexRouteImport } from './routes/benchmarks.index'
 import { Route as ArchitectureIndexRouteImport } from './routes/architecture.index'
 import { Route as ApiIndexRouteImport } from './routes/api.index'
@@ -131,6 +132,11 @@ const ProjectsIndexRoute = ProjectsIndexRouteImport.update({
   path: '/',
   getParentRoute: () => ProjectsRoute,
 } as any)
+const JournalIndexRoute = JournalIndexRouteImport.update({
+  id: '/',
+  path: '/',
+  getParentRoute: () => JournalRoute,
+} as any)
 const BenchmarksIndexRoute = BenchmarksIndexRouteImport.update({
   id: '/',
   path: '/',
@@ -224,6 +230,7 @@ export interface FileRoutesByFullPath {
   '/api/': typeof ApiIndexRoute
   '/architecture/': typeof ArchitectureIndexRoute
   '/benchmarks/': typeof BenchmarksIndexRoute
+  '/journal/': typeof JournalIndexRoute
   '/projects/': typeof ProjectsIndexRoute
   '/research/': typeof ResearchIndexRoute
   '/services/': typeof ServicesIndexRoute
@@ -237,7 +244,6 @@ export interface FileRoutesByTo {
   '/contact': typeof ContactRoute
   '/engineering': typeof EngineeringRoute
   '/graph': typeof GraphRoute
-  '/journal': typeof JournalRouteWithChildren
   '/process': typeof ProcessRoute
   '/search': typeof SearchRoute
   '/technologies': typeof TechnologiesRoute
@@ -252,6 +258,7 @@ export interface FileRoutesByTo {
   '/api': typeof ApiIndexRoute
   '/architecture': typeof ArchitectureIndexRoute
   '/benchmarks': typeof BenchmarksIndexRoute
+  '/journal': typeof JournalIndexRoute
   '/projects': typeof ProjectsIndexRoute
   '/research': typeof ResearchIndexRoute
   '/services': typeof ServicesIndexRoute
@@ -286,6 +293,7 @@ export interface FileRoutesById {
   '/api/': typeof ApiIndexRoute
   '/architecture/': typeof ArchitectureIndexRoute
   '/benchmarks/': typeof BenchmarksIndexRoute
+  '/journal/': typeof JournalIndexRoute
   '/projects/': typeof ProjectsIndexRoute
   '/research/': typeof ResearchIndexRoute
   '/services/': typeof ServicesIndexRoute
@@ -321,6 +329,7 @@ export interface FileRouteTypes {
     | '/api/'
     | '/architecture/'
     | '/benchmarks/'
+    | '/journal/'
     | '/projects/'
     | '/research/'
     | '/services/'
@@ -334,7 +343,6 @@ export interface FileRouteTypes {
     | '/contact'
     | '/engineering'
     | '/graph'
-    | '/journal'
     | '/process'
     | '/search'
     | '/technologies'
@@ -349,6 +357,7 @@ export interface FileRouteTypes {
     | '/api'
     | '/architecture'
     | '/benchmarks'
+    | '/journal'
     | '/projects'
     | '/research'
     | '/services'
@@ -382,6 +391,7 @@ export interface FileRouteTypes {
     | '/api/'
     | '/architecture/'
     | '/benchmarks/'
+    | '/journal/'
     | '/projects/'
     | '/research/'
     | '/services/'
@@ -538,6 +548,13 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof ProjectsIndexRouteImport
       parentRoute: typeof ProjectsRoute
     }
+    '/journal/': {
+      id: '/journal/'
+      path: '/'
+      fullPath: '/journal/'
+      preLoaderRoute: typeof JournalIndexRouteImport
+      parentRoute: typeof JournalRoute
+    }
     '/benchmarks/': {
       id: '/benchmarks/'
       path: '/'
@@ -664,10 +681,12 @@ const BenchmarksRouteWithChildren = BenchmarksRoute._addFileChildren(
 
 interface JournalRouteChildren {
   JournalSlugRoute: typeof JournalSlugRoute
+  JournalIndexRoute: typeof JournalIndexRoute
 }
 
 const JournalRouteChildren: JournalRouteChildren = {
   JournalSlugRoute: JournalSlugRoute,
+  JournalIndexRoute: JournalIndexRoute,
 }
 
 const JournalRouteWithChildren =

@@ -78,7 +78,7 @@ function ArchitecturePage() {
       />
 
       <div className="hairline border-t-0 bg-canvas">
-        <div className="hidden md:grid grid-cols-[80px_1fr_140px_140px_180px_180px_100px] gap-4 px-4 py-3 hairline-b">
+        <div className="hidden xl:grid grid-cols-[80px_1fr_140px_140px_180px_180px_100px] gap-4 px-4 py-3 hairline-b">
           {["ADR", "Title", "Status", "Decision", "Owner", "Systems", "Review"].map((h) => (
             <span key={h} className="text-overline text-text-3 opacity-70">
               {h}
@@ -91,10 +91,10 @@ function ArchitecturePage() {
               <Link
                 to="/architecture/$adr"
                 params={{ adr: a.slug }}
-                className="group card-hover hover:card-hover-on bg-canvas grid grid-cols-2 md:grid-cols-[80px_1fr_140px_140px_180px_180px_100px] gap-4 px-4 py-4 items-baseline"
+                className="group card-hover hover:card-hover-on bg-canvas grid grid-cols-2 xl:grid-cols-[80px_1fr_140px_140px_180px_180px_100px] gap-4 px-4 py-4 items-baseline"
               >
                 <span className="text-label text-text-2 tabular">ADR·{a.number}</span>
-                <span className="col-span-2 md:col-span-1 font-display text-body-m text-text-2 group-hover:text-text-1 transition-micro tracking-[-0.01em]">
+                <span className="col-span-2 xl:col-span-1 font-display text-body-m text-text-2 group-hover:text-text-1 transition-micro tracking-[-0.01em]">
                   {a.title}
                 </span>
                 <AdrStatusPill status={a.status} />
@@ -120,7 +120,7 @@ function ArchitecturePage() {
         title="Diagram catalog"
         caption="System · sequence · deployment · data flow · network · schema · API · dependency"
       />
-      <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-px bg-line-1 hairline">
+      <div className="grid grid-cols-1 xl:grid-cols-2 lg:grid-cols-3 gap-px bg-line-1 hairline">
         {DIAGRAMS.map((d) => (
           <Link
             key={d.slug}
@@ -239,7 +239,7 @@ function AdrTimeline() {
       {sorted.map((a, i) => (
         <li
           key={a.number}
-          className={`grid grid-cols-[80px_100px_1fr_120px] gap-4 items-baseline px-4 py-3 ${
+          className={`grid grid-cols-2 xl:grid-cols-[100px_80px_1fr_120px] gap-4 items-baseline px-4 py-3 ${
             i < sorted.length - 1 ? "hairline-b" : ""
           }`}
         >
@@ -248,7 +248,7 @@ function AdrTimeline() {
           <Link
             to="/architecture/$adr"
             params={{ adr: a.slug }}
-            className="text-heading-s text-text-2 hover:text-text-1 transition-micro tracking-[-0.005em] truncate"
+            className="text-heading-s text-text-2 hover:text-text-1 transition-micro tracking-[-0.005em] [overflow-wrap:anywhere]"
           >
             {a.title}
           </Link>

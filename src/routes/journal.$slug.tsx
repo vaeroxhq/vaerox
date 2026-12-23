@@ -16,6 +16,20 @@ export const Route = createFileRoute("/journal/$slug")({
   head: ({ loaderData }) => {
     const e = loaderData?.entry;
     return {
+      scripts: e
+        ? [
+            {
+              type: "application/ld+json",
+              children: JSON.stringify({
+                "@context": "https://schema.org",
+                "@type": "Article",
+                headline: e.title,
+                author: { "@type": "Organization", name: e.author },
+                mainEntityOfPage: "https://vaerox.dev/journal/" + e.slug,
+              }),
+            },
+          ]
+        : [],
       meta: [
         { title: e ? `${e.title} — VÆRØX Journal` : "Journal — VÆRØX" },
         { name: "description", content: (e?.summary ?? "").slice(0, 160) },
@@ -86,13 +100,33 @@ function EntryPage() {
         <article className="max-w-[720px]">
           <DocBlock heading="Entry">
             <div className="space-y-5">
-              {entry.body.map((p, i) => (
-                <p key={i} className="text-heading-s text-text-2 leading-[1.75]">
-                  {p}
-                </p>
-              ))}
+              {entry.body.map((p, i) =>
+                p.startsWith("## ") ? (
+                  <h2 key={i} className="pt-5 text-heading-m">
+                    {p.slice(3)}
+                  </h2>
+                ) : p.startsWith("Illustrative workflow") ? (
+                  <figure key={i} className="hairline p-5 text-signal font-mono">
+                    {p}
+                  </figure>
+                ) : (
+                  <p key={i} className="text-heading-s text-text-2 leading-[1.75]">
+                    {p}
+                  </p>
+                ),
+              )}
             </div>
           </DocBlock>
+          {entry.tags.includes("GTM") && (
+            <nav
+              aria-label="Related reading"
+              className="flex flex-wrap gap-5 text-signal underline"
+            >
+              <a href="/services/account-intelligence-enrichment">Account research pilot</a>
+              <a href="/process">How delivery works</a>
+              <a href="/work">Inspect the prototype</a>
+            </nav>
+          )}
         </article>
       </DocShell>
 

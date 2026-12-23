@@ -15,7 +15,7 @@ export function PageHeader({
   meta?: { label: string; value: string }[];
 }) {
   return (
-    <header className="pt-14 md:pt-20 pb-10">
+    <header className="vx-page pt-14 md:pt-20 pb-10">
       <div className="flex items-center gap-3 mb-6">
         <span
           aria-hidden="true"
@@ -66,7 +66,7 @@ export function Toolbar({
 }) {
   return (
     <div className="hairline bg-canvas">
-      <div className="grid grid-cols-1 md:grid-cols-[1fr_auto] gap-px bg-line-1">
+      <div className="grid grid-cols-1 lg:grid-cols-[minmax(300px,1fr)_auto] gap-px bg-line-1">
         <label className="bg-canvas flex items-center gap-3 px-4 py-3">
           <span className="text-overline text-text-3">Search</span>
           <input
@@ -74,7 +74,7 @@ export function Toolbar({
             value={query}
             onChange={(e) => onQuery(e.target.value)}
             placeholder={placeholder}
-            className="flex-1 bg-transparent border-0 outline-none text-code text-text-1 placeholder:text-text-3 tabular"
+            className="min-w-0 flex-1 bg-transparent border-0 outline-none text-code text-text-1 placeholder:text-text-3 tabular"
           />
           <span className="text-metadata text-text-3 tabular">
             {count.toString().padStart(2, "0")} results

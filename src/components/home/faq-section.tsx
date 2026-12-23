@@ -11,7 +11,7 @@ export function FaqSection() {
     <section ref={ref} className="py-12 md:py-16">
       <div className="grid grid-cols-1 lg:grid-cols-[0.8fr_1.2fr] gap-10 items-start">
         <div>
-          <span className="text-overline text-signal">§08 · FAQ</span>
+          <span className="text-overline text-signal">03 / FAQ</span>
           <h2 className="mt-3 text-heading-xl text-text-1">Practical answers before we talk.</h2>
           <p className="mt-3 text-body-m text-text-2">
             Straightforward details on how VÆRØX works with your stack, why we keep humans in the

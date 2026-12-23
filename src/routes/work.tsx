@@ -68,6 +68,13 @@ function WorkPage() {
               </div>
               <h2 className="mt-3 text-heading-xl text-text-1">{AUTONOMOUS_GTM_ENGINE.name}</h2>
               <p className="mt-1.5 text-body-m text-text-2">{AUTONOMOUS_GTM_ENGINE.subtitle}</p>
+              <p className="mt-4 max-w-2xl text-body-s text-text-2">
+                Source walkthrough · In ai_copilot/2_ai_copilot.py, the graph passes homepage text
+                to a founder search and then a drafting step. Try this exercise with synthetic data.
+                Give a reviewer a draft naming a founder and a page with no named team. Hold the
+                draft until the identity is verified. This is a proposed human check. The graph
+                itself ends after writing.
+              </p>
             </div>
 
             <a
