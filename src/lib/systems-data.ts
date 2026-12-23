@@ -36,14 +36,14 @@ export const SYSTEMS: SystemEntry[] = [
       "Design and implementation of an AI-native wealth platform: portfolio state, goal planning, and conversational agents grounded in the user's own financial data.",
   },
   {
-    slug: "quantedge",
-    name: "QuantEdge AI",
+    slug: "backtest-lab",
+    name: "Backtest Lab",
     owner: "VÆRØX",
     stage: "Building",
     health: "Nominal",
     lastDeploy: "2026-06-24",
     stack: ["Python", "NumPy", "Pandas", "DuckDB", "PyTorch"],
-    docsPath: "/systems/quantedge",
+    docsPath: "/systems/backtest-lab",
     summary: "Quantitative research platform for backtesting and factor modeling.",
     purpose:
       "Walk-forward validation, factor modeling, risk decomposition, and strategy evaluation across equities and derivatives — designed as a reproducible research environment, not a live trading system.",

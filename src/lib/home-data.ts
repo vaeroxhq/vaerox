@@ -51,9 +51,9 @@ export const PROJECTS: Project[] = [
     tags: ["VERSIONED"],
   },
   {
-    slug: "quantedge",
+    slug: "backtest-lab",
     index: "P·002",
-    name: "QuantEdge AI",
+    name: "Backtest Lab",
     description: "Quantitative research platform — walk-forward evaluation over factor strategies.",
     status: "Building",
     stack: ["Python", "DuckDB", "PyTorch"],
@@ -204,7 +204,7 @@ export type GraphEdge = { from: string; to: string };
 
 export const GRAPH_NODES: GraphNode[] = [
   { id: "p-vestra", kind: "project", label: "VESTRA", x: 90, y: 60 },
-  { id: "p-quantedge", kind: "project", label: "QuantEdge AI", x: 90, y: 140 },
+  { id: "p-backtest-lab", kind: "project", label: "Backtest Lab", x: 90, y: 140 },
   { id: "p-marketpulse", kind: "project", label: "MarketPulse", x: 90, y: 220 },
   { id: "p-aegis", kind: "project", label: "AEGIS OPS", x: 90, y: 300 },
   { id: "p-leadpulse", kind: "project", label: "LeadPulse", x: 90, y: 380 },
@@ -233,7 +233,7 @@ export const GRAPH_NODES: GraphNode[] = [
 export const GRAPH_EDGES: GraphEdge[] = [
   { from: "p-vestra", to: "i-agents" },
   { from: "p-vestra", to: "d-portfolios" },
-  { from: "p-quantedge", to: "i-analytics" },
+  { from: "p-backtest-lab", to: "i-analytics" },
   { from: "p-marketpulse", to: "i-agents" },
   { from: "p-marketpulse", to: "d-news" },
   { from: "p-aegis", to: "i-workflows" },
@@ -302,9 +302,9 @@ export const NOTES: Note[] = [
     readingMinutes: 8,
   },
   {
-    slug: "quantedge-duckdb-decision",
+    slug: "backtest-lab-duckdb-decision",
     date: "2026-06-18",
-    title: "QuantEdge: why DuckDB is the analytics core",
+    title: "Backtest Lab: why DuckDB is the analytics core",
     category: "Architecture",
     readingMinutes: 6,
   },

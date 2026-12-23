@@ -9,7 +9,7 @@ import { PrevNext } from "@/components/doc/prev-next";
 export const Route = createFileRoute("/research/$slug")({
   head: ({ params }) => {
     const r = RESEARCH.find((x) => x.slug === params.slug);
-    const title = r ? `${r.title} — Research — Vaerox` : "Research — Vaerox";
+    const title = r ? `${r.title} — Research — VÆRØX` : "Research — VÆRØX";
     const description = r?.abstract ?? "Research publication.";
     return {
       meta: [
@@ -56,7 +56,7 @@ function ResearchDetail() {
     <SectionShell>
       <Breadcrumbs
         items={[
-          { label: "Vaerox", to: "/" },
+          { label: "VÆRØX", to: "/" },
           { label: "Research", to: "/research" },
           { label: r.category },
         ]}

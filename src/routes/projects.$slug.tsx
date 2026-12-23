@@ -123,7 +123,7 @@ function ProjectDetail() {
     <SectionShell>
       <Breadcrumbs
         items={[
-          { label: "Vaerox", to: "/" },
+          { label: "VÆRØX", to: "/" },
           { label: "Projects", to: "/projects" },
           { label: p.name },
         ]}

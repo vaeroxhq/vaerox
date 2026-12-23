@@ -16,9 +16,9 @@ export const Route = createFileRoute("/architecture/diagrams/$slug")({
     const d = loaderData?.d;
     return {
       meta: [
-        { title: d ? `${d.title} — Diagram — Vaerox` : "Diagram — Vaerox" },
+        { title: d ? `${d.title} — Diagram — VÆRØX` : "Diagram — VÆRØX" },
         { name: "description", content: (d?.summary ?? "").slice(0, 160) },
-        { property: "og:title", content: d?.title ?? "Diagram — Vaerox" },
+        { property: "og:title", content: d?.title ?? "Diagram — VÆRØX" },
         { property: "og:description", content: (d?.summary ?? "").slice(0, 160) },
       ],
     };

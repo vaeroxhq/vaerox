@@ -36,10 +36,10 @@ export const ADRS: Adr[] = [
     decisionDate: "2025-11-04",
     owner: "VÆRØX",
     team: "Lab",
-    systems: ["vestra", "quantedge", "marketpulse"],
+    systems: ["vestra", "backtest-lab", "marketpulse"],
     review: "Signed off",
     context:
-      "The early split between VESTRA, QuantEdge, and MarketPulse repositories caused duplicated tooling and inconsistent CI. A single boundary was needed before adding more systems.",
+      "The early split between VESTRA, Backtest Lab, and MarketPulse repositories caused duplicated tooling and inconsistent CI. A single boundary was needed before adding more systems.",
     decision:
       "Consolidate the lab's systems into a single monorepo with workspace-scoped packages. Release trains remain per-system; tooling is shared.",
     consequences: [
@@ -92,7 +92,7 @@ export const ADRS: Adr[] = [
     team: "Lab",
     systems: [
       "vestra",
-      "quantedge",
+      "backtest-lab",
       "marketpulse",
       "aegis-ops",
       "leadpulse",
@@ -111,13 +111,13 @@ export const ADRS: Adr[] = [
   },
   {
     number: "011",
-    slug: "quantedge-analytics-core",
-    title: "QuantEdge · DuckDB as the analytics core",
+    slug: "backtest-lab-analytics-core",
+    title: "Backtest Lab · DuckDB as the analytics core",
     status: "Accepted",
     decisionDate: "2026-02-02",
     owner: "VÆRØX",
-    team: "QuantEdge",
-    systems: ["quantedge"],
+    team: "Backtest Lab",
+    systems: ["backtest-lab"],
     review: "Signed off",
     context:
       "The walk-forward runner was I/O-bound in pandas. Pushing filters and joins into a query engine was the obvious next step, but a full Postgres was overkill for a single-workstation research environment.",
@@ -305,11 +305,11 @@ export const DIAGRAMS: Diagram[] = [
     nodes: 9,
   },
   {
-    slug: "quantedge-runner-flow",
+    slug: "backtest-lab-runner-flow",
     kind: "Data flow",
-    title: "QuantEdge walk-forward runner",
+    title: "Backtest Lab walk-forward runner",
     summary: "Strategy DSL → refit windows → DuckDB analytics core → report.",
-    systems: ["quantedge"],
+    systems: ["backtest-lab"],
     updated: "2026-06-18",
     nodes: 11,
   },

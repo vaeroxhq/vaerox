@@ -27,7 +27,7 @@ export const INDUSTRIES: Industry[] = [
       "Grounded LLM interfaces over structured financial data",
     ],
     relatedServices: ["financial-ai", "llm-applications", "backend-platforms", "rag-systems"],
-    relatedProjects: ["vestra", "quantedge", "marketpulse"],
+    relatedProjects: ["vestra", "backtest-lab", "marketpulse"],
   },
   {
     slug: "healthcare",

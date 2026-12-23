@@ -1,53 +1,72 @@
 /**
- * Single source of truth for primary navigation.
- * Consumed by TopNav and CommandPalette.
- *
- * Nine primary destinations, each with exactly one purpose.
- * Meta entries are utility surfaces available through the palette.
+ * Single source of truth for navigation across TopNav, Mobile Drawer,
+ * Footer, and Command Palette (⌘K).
  */
 export type NavItem = {
   label: string;
   to: string;
   hint: string;
-  section: "Primary" | "Meta";
+  section: "Primary" | "Archive";
 };
 
 export const NAV: NavItem[] = [
-  // Primary — one purpose each.
-  { label: "Services", to: "/services", hint: "What we build", section: "Primary" },
-  { label: "Projects", to: "/projects", hint: "What we've built", section: "Primary" },
+  // Primary — focused 6-destination customer journey.
+  { label: "Home", to: "/", hint: "GTM Systems Engineering overview", section: "Primary" },
+  { label: "Services", to: "/services", hint: "Five core GTM system offers", section: "Primary" },
+  { label: "Process", to: "/process", hint: "How engagements run end-to-end", section: "Primary" },
   {
-    label: "Architecture",
-    to: "/architecture",
-    hint: "Why technical decisions were made",
+    label: "Work",
+    to: "/work",
+    hint: "Autonomous GTM Engine & engineering builds",
     section: "Primary",
   },
+  { label: "About", to: "/about", hint: "Founder-led GTM engineering studio", section: "Primary" },
   {
-    label: "Research",
-    to: "/research",
-    hint: "Experiments and investigations",
+    label: "Contact",
+    to: "/contact",
+    hint: "Start a conversation or request an audit",
     section: "Primary",
   },
-  { label: "Journal", to: "/journal", hint: "Engineering notes", section: "Primary" },
-  {
-    label: "Engineering",
-    to: "/engineering",
-    hint: "Standards followed internally",
-    section: "Primary",
-  },
-  { label: "Technologies", to: "/technologies", hint: "Tools and platforms", section: "Primary" },
-  { label: "About", to: "/about", hint: "What the studio is", section: "Primary" },
-  { label: "Contact", to: "/contact", hint: "Start a conversation", section: "Primary" },
 
-  // Meta — utilities reachable through ⌘K.
-  { label: "Validation", to: "/benchmarks", hint: "Measurements and evaluation", section: "Meta" },
+  // Archive — legacy technical engineering & research documentation.
   {
-    label: "Datasets",
-    to: "/research/assets",
-    hint: "Datasets and annotation pipelines",
-    section: "Meta",
+    label: "Engineering Projects",
+    to: "/projects",
+    hint: "Systems dossiers and builds",
+    section: "Archive",
   },
-  { label: "API", to: "/api", hint: "Interface reference", section: "Meta" },
-  { label: "Graph", to: "/graph", hint: "Interactive knowledge graph", section: "Meta" },
-  { label: "Search", to: "/search", hint: "Universal search", section: "Meta" },
+  {
+    label: "Architecture ADRs",
+    to: "/architecture",
+    hint: "Design records and diagrams",
+    section: "Archive",
+  },
+  {
+    label: "Research Notes",
+    to: "/research",
+    hint: "Applied ML and dataset investigations",
+    section: "Archive",
+  },
+  { label: "Journal", to: "/journal", hint: "Chronological engineering logs", section: "Archive" },
+  {
+    label: "Engineering Standards",
+    to: "/engineering",
+    hint: "Internal development handbook",
+    section: "Archive",
+  },
+  {
+    label: "Technology Matrix",
+    to: "/technologies",
+    hint: "Stack cross-index",
+    section: "Archive",
+  },
+  {
+    label: "Validation",
+    to: "/benchmarks",
+    hint: "Evaluation methodology records",
+    section: "Archive",
+  },
+  { label: "API Reference", to: "/api", hint: "Internal interface specs", section: "Archive" },
+  { label: "Knowledge Graph", to: "/graph", hint: "Entity relationship map", section: "Archive" },
+  { label: "Search", to: "/search", hint: "Universal archive search", section: "Archive" },
 ];

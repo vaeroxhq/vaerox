@@ -40,15 +40,15 @@ export const RESEARCH: ResearchEntry[] = [
     authors: ["VÆRØX"],
   },
   {
-    slug: "quantedge-walkforward-methodology",
+    slug: "backtest-lab-walkforward-methodology",
     title: "Walk-forward evaluation methodology for factor strategies",
     category: "Quantitative Evaluation",
     readingMinutes: 14,
     published: "2026-06-10",
     status: "Preprint",
     abstract:
-      "A pragmatic write-up of the walk-forward, Sharpe, and drawdown methodology used inside QuantEdge AI, including the failure modes that made naive backtests look better than they were.",
-    tags: ["quantedge", "backtesting"],
+      "A pragmatic write-up of the walk-forward, Sharpe, and drawdown methodology used inside Backtest Lab, including the failure modes that made naive backtests look better than they were.",
+    tags: ["backtest-lab", "backtesting"],
     authors: ["VÆRØX"],
   },
   {

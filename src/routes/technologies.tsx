@@ -154,16 +154,16 @@ function buildIndex(): Record<Category, TechUsage[]> {
 export const Route = createFileRoute("/technologies")({
   head: () => ({
     meta: [
-      { title: "Technologies — Vaerox" },
+      { title: "Technologies — VÆRØX" },
       {
         name: "description",
         content:
-          "Cross-index of every technology used across Vaerox systems — languages, frameworks, LLMs, databases, infrastructure — with the projects and services each one powers.",
+          "Cross-index of every technology used across VÆRØX systems — languages, frameworks, LLMs, databases, infrastructure — with the projects and services each one powers.",
       },
-      { property: "og:title", content: "Technologies — Vaerox" },
+      { property: "og:title", content: "Technologies — VÆRØX" },
       {
         property: "og:description",
-        content: "The complete technology matrix behind Vaerox systems.",
+        content: "The complete technology matrix behind VÆRØX systems.",
       },
     ],
   }),
@@ -178,7 +178,7 @@ function TechnologiesPage() {
 
   return (
     <SectionShell>
-      <Breadcrumbs items={[{ label: "Vaerox", to: "/" }, { label: "Technologies" }]} />
+      <Breadcrumbs items={[{ label: "VÆRØX", to: "/" }, { label: "Technologies" }]} />
       <PageHeader
         section="§ · Technology Matrix"
         title="Every tool, every project, every service."

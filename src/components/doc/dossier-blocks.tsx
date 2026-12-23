@@ -204,15 +204,9 @@ export function EngineeringDecisions({ items }: { items: DecisionEntry[] }) {
           <li key={i} className={`px-4 py-4 ${i < arr.length - 1 ? "hairline-b" : ""}`}>
             <div className="flex items-baseline justify-between gap-4">
               <span className="text-heading-s text-text-1">{d.title}</span>
-              {d.adr && (
-                <Link
-                  to="/architecture/$adr"
-                  params={{ adr: d.adr }}
-                  className="text-overline text-text-3 hover:text-text-1 transition-micro"
-                >
-                  {d.adr.toUpperCase()} →
-                </Link>
-              )}
+              <Link className="text-signal" to="/architecture">
+                Architecture archive →
+              </Link>
             </div>
             <div className="mt-2 grid grid-cols-1 md:grid-cols-3 gap-px bg-line-1 hairline">
               <div className="bg-canvas px-3 py-2">
@@ -303,13 +297,13 @@ export function ValidationSection({ v }: { v: ProjectDossier["validation"] }) {
           {v.entries.map((e, i, arr) => (
             <li
               key={i}
-              className={`px-4 py-3 grid grid-cols-[1fr_auto_120px] gap-4 items-baseline ${
+              className={`px-4 py-3 grid grid-cols-1 sm:grid-cols-[1fr_auto_120px] gap-4 items-baseline ${
                 i < arr.length - 1 ? "hairline-b" : ""
               }`}
             >
               <span className="text-body-s text-text-1">{e.label}</span>
               <span className="font-mono text-label text-text-1 tabular">{e.value}</span>
-              <span className="text-right text-overline text-text-3">{kindLabel[e.kind]}</span>
+              <span className="sm:text-right text-overline text-text-3">{kindLabel[e.kind]}</span>
             </li>
           ))}
         </ul>

@@ -15,7 +15,7 @@ export const Route = createFileRoute("/architecture/$adr")({
   },
   head: ({ loaderData }) => {
     const a = loaderData?.adr;
-    const title = a ? `ADR·${a.number} · ${a.title} — Vaerox` : "ADR — Vaerox";
+    const title = a ? `ADR·${a.number} · ${a.title} — VÆRØX` : "ADR — VÆRØX";
     const desc = a?.context ?? "Architecture Decision Record.";
     return {
       meta: [
@@ -183,11 +183,11 @@ function RevRow({
 }) {
   return (
     <li
-      className={`grid grid-cols-[110px_1fr_140px] gap-4 items-baseline px-4 py-3 ${last ? "" : "hairline-b"}`}
+      className={`grid grid-cols-1 sm:grid-cols-[110px_1fr_140px] gap-4 items-baseline px-4 py-3 ${last ? "" : "hairline-b"}`}
     >
       <span className="text-label text-text-2 tabular">{at}</span>
       <span className="text-body-m text-text-2">{note}</span>
-      <span className="text-metadata text-text-3 text-right">{who}</span>
+      <span className="text-metadata text-text-3 sm:text-right">{who}</span>
     </li>
   );
 }

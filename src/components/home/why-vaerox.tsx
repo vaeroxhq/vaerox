@@ -1,97 +1,63 @@
-import { Link } from "@tanstack/react-router";
-import { WHY_POINTS } from "@/lib/why-vaerox-data";
+import { ShieldCheck } from "lucide-react";
+import { WHY_VAEROX_GTM, SAFETY_CONTROLS } from "@/lib/gtm-data";
 import { useScrollReveal } from "@/hooks/use-scroll-reveal";
 
 /**
- * Why Vaerox — engineering standards section
- *
- * Desktop Layout: Locked to 3 columns (grid-cols-3) on all desktops (1024px+)
- * This maintains visual composition across all desktop resolutions.
- * Tablet (640-1023px): 2 columns
- * Mobile (<640px): 1 column
- *
- * Animation: Fades and slides up when scrolled into view (once only)
+ * Why VÆRØX + GTM Automation Safety & Deliverability controls.
  */
 export function WhyVaerox() {
-  const ref = useScrollReveal();
+  const ref = useScrollReveal<HTMLElement>();
 
   return (
-    <section ref={ref} className="relative">
+    <section ref={ref} className="py-12 md:py-16">
+      <div className="max-w-[740px] mb-10">
+        <span className="text-overline text-signal">§05 · Why VÆRØX</span>
+        <h2 className="mt-3 text-heading-xl text-text-1">
+          Built like software infrastructure, not an outbound agency campaign.
+        </h2>
+        <p className="mt-3 text-body-m text-text-2">
+          We treat prospecting, enrichment, outbound, and CRM sync as engineering systems with clear
+          data contracts, human oversight, and full team ownership.
+        </p>
+      </div>
+
       <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-px bg-line-1 hairline">
-        {WHY_POINTS.slice(0, 9).map((p, i) => (
-          <article
-            key={p.code}
-            className="group bg-canvas px-4 py-4 animate-card-hover-elevation hover:bg-surface hover:text-text-1 cursor-pointer"
-          >
-            <header className="flex items-baseline justify-between">
-              <span className="text-label text-text-3 tabular">§{p.code}</span>
-              <span className="text-overline text-text-3">Standard</span>
-            </header>
-            <EngineeringGraphic index={i} />
-            <div className="hairline-t mt-4" />
-            <h3 className="text-heading-s mt-4">{p.title}</h3>
-            <p className="mt-2 text-body-s text-text-2">{p.body}</p>
+        {WHY_VAEROX_GTM.map((item) => (
+          <article key={item.code} className="bg-canvas p-6 flex flex-col justify-between">
+            <div>
+              <span className="font-mono text-metadata text-signal">{item.code}</span>
+              <h3 className="mt-3 text-heading-s text-text-1">{item.title}</h3>
+              <p className="mt-2 text-body-s text-text-2">{item.body}</p>
+            </div>
           </article>
         ))}
-      </div>
 
-      <div className="mt-6 flex items-center justify-end">
-        <Link
-          to="/engineering"
-          className="text-button text-text-1 hover:opacity-70 active:opacity-50 transition-micro"
-        >
-          Full standards →
-        </Link>
+        {/* Responsible Outbound & Deliverability Block spanning remaining grid cells on lg */}
+        <article className="bg-surface/60 p-6 md:col-span-2 flex flex-col justify-between">
+          <div>
+            <div className="flex items-center gap-2 text-overline text-signal">
+              <ShieldCheck className="w-4 h-4" aria-hidden="true" />
+              <span>GTM Automation Safety & Deliverability</span>
+            </div>
+            <h3 className="mt-3 text-heading-s text-text-1">
+              Responsible execution protects domain reputation and buyer trust.
+            </h3>
+            <p className="mt-2 text-body-s text-text-2">
+              Every system is designed to follow provider terms and applicable privacy and
+              commercial messaging laws—never bulk spam or brittle API bypasses.
+            </p>
+          </div>
+
+          <ul className="mt-5 grid grid-cols-1 sm:grid-cols-2 gap-2.5 pt-4 hairline-t">
+            {SAFETY_CONTROLS.map((ctrl) => (
+              <li key={ctrl} className="flex items-center gap-2 text-caption text-text-1">
+                <span className="h-1.5 w-1.5 rounded-full bg-signal shrink-0" aria-hidden="true" />
+                <span>{ctrl}</span>
+              </li>
+            ))}
+          </ul>
+        </article>
       </div>
     </section>
-  );
-}
-
-function EngineeringGraphic({ index }: { index: number }) {
-  const type = index % 3;
-  return (
-    <div className="mt-6 h-12 w-full flex items-end opacity-40 group-hover:opacity-100 transition-opacity duration-300">
-      <svg
-        className="h-full w-full"
-        preserveAspectRatio="none"
-        viewBox="0 0 100 40"
-        stroke="currentColor"
-        fill="none"
-      >
-        {type === 0 && (
-          <g strokeWidth="0.5">
-            <polyline points="0,30 20,20 40,35 60,15 80,25 100,5" strokeDasharray="1 2" />
-            <circle cx="20" cy="20" r="1.5" fill="currentColor" />
-            <circle cx="60" cy="15" r="1.5" fill="currentColor" />
-            <circle cx="100" cy="5" r="1.5" fill="currentColor" />
-          </g>
-        )}
-        {type === 1 && (
-          <g strokeWidth="0.5">
-            <rect x="0" y="10" width="10" height="20" />
-            <line x1="10" y1="20" x2="30" y2="20" />
-            <rect x="30" y="0" width="10" height="15" />
-            <rect x="30" y="25" width="10" height="15" />
-            <line x1="40" y1="7.5" x2="60" y2="7.5" strokeDasharray="1 2" />
-            <line x1="40" y1="32.5" x2="60" y2="32.5" strokeDasharray="1 2" />
-            <rect x="60" y="10" width="10" height="20" />
-          </g>
-        )}
-        {type === 2 && (
-          <g strokeWidth="0.5">
-            {Array.from({ length: 20 }).map((_, i) => (
-              <line
-                key={i}
-                x1={i * 5}
-                y1={40}
-                x2={i * 5}
-                y2={40 - Math.random() * 25 - 5}
-                opacity={Math.random()}
-              />
-            ))}
-          </g>
-        )}
-      </svg>
-    </div>
   );
 }

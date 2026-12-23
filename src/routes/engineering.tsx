@@ -6,17 +6,17 @@ import { OpsTag } from "@/components/ops/ops-tag";
 export const Route = createFileRoute("/engineering")({
   head: () => ({
     meta: [
-      { title: "Engineering Handbook — Vaerox" },
+      { title: "Engineering Handbook — VÆRØX" },
       {
         name: "description",
         content:
-          "How Vaerox writes, reviews, ships, and operates software. Canonical engineering standards.",
+          "How VÆRØX writes, reviews, ships, and operates software. Canonical engineering standards.",
       },
-      { property: "og:title", content: "Engineering Handbook — Vaerox" },
+      { property: "og:title", content: "Engineering Handbook — VÆRØX" },
       {
         property: "og:description",
         content:
-          "How Vaerox writes, reviews, ships, and operates software. Canonical engineering standards.",
+          "How VÆRØX writes, reviews, ships, and operates software. Canonical engineering standards.",
       },
     ],
   }),

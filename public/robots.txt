@@ -1,4 +1,4 @@
 User-agent: *
 Allow: /
 
-Sitemap: https://vaerox.com/sitemap.xml
+Sitemap: https://vaerox.dev/sitemap.xml

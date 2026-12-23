@@ -6,13 +6,13 @@ import { Breadcrumbs } from "@/components/doc/breadcrumbs";
 export const Route = createFileRoute("/benchmarks/")({
   head: () => ({
     meta: [
-      { title: "Engineering Validation & Benchmarks — Vaerox" },
+      { title: "Engineering Validation & Benchmarks — VÆRØX" },
       {
         name: "description",
         content:
-          "Architecture validation, prototype benchmarks, and implementation measurements from the Vaerox Engineering Studio. Every record is either measured on a defined workload, reproducible, or explicitly marked as a design target.",
+          "Architecture validation, prototype benchmarks, and implementation measurements from the VÆRØX Engineering Studio. Every record is either measured on a defined workload, reproducible, or explicitly marked as a design target.",
       },
-      { property: "og:title", content: "Engineering Validation & Benchmarks — Vaerox" },
+      { property: "og:title", content: "Engineering Validation & Benchmarks — VÆRØX" },
       {
         property: "og:description",
         content:
@@ -33,7 +33,7 @@ function ValidationPage() {
   return (
     <SectionShell>
       <Breadcrumbs
-        items={[{ label: "Vaerox", to: "/" }, { label: "Engineering Validation & Benchmarks" }]}
+        items={[{ label: "VÆRØX", to: "/" }, { label: "Engineering Validation & Benchmarks" }]}
       />
       <PageHeader
         section="§ · Engineering Validation & Benchmarks"

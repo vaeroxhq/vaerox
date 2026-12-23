@@ -6,15 +6,15 @@ import { Breadcrumbs } from "@/components/doc/breadcrumbs";
 export const Route = createFileRoute("/api/")({
   head: () => ({
     meta: [
-      { title: "API — Vaerox" },
+      { title: "API — VÆRØX" },
       {
         name: "description",
-        content: "Public and internal API surfaces across the Vaerox platform.",
+        content: "Public and internal API surfaces across the VÆRØX platform.",
       },
-      { property: "og:title", content: "API — Vaerox" },
+      { property: "og:title", content: "API — VÆRØX" },
       {
         property: "og:description",
-        content: "Public and internal API surfaces across the Vaerox platform.",
+        content: "Public and internal API surfaces across the VÆRØX platform.",
       },
     ],
   }),
@@ -25,7 +25,7 @@ function ApiIndex() {
   const stable = APIS.filter((a) => a.stability === "Stable").length;
   return (
     <SectionShell>
-      <Breadcrumbs items={[{ label: "Vaerox", to: "/" }, { label: "API" }]} />
+      <Breadcrumbs items={[{ label: "VÆRØX", to: "/" }, { label: "API" }]} />
       <PageHeader
         section="§ · API"
         title="Public interfaces."

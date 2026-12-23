@@ -7,10 +7,10 @@ import { allEntities, allEdges, KIND_LABEL, type Entity, type EntityKind } from 
 export const Route = createFileRoute("/graph")({
   head: () => ({
     meta: [
-      { title: "Knowledge Graph — Vaerox" },
+      { title: "Knowledge Graph — VÆRØX" },
       {
         name: "description",
-        content: "The complete Vaerox engineering graph. Every entity, every edge.",
+        content: "The complete VÆRØX engineering graph. Every entity, every edge.",
       },
     ],
   }),
@@ -223,7 +223,7 @@ function GraphPage() {
 
   return (
     <SectionShell>
-      <Breadcrumbs items={[{ label: "Vaerox", to: "/" }, { label: "Graph" }]} />
+      <Breadcrumbs items={[{ label: "VÆRØX", to: "/" }, { label: "Graph" }]} />
       <PageHeader
         section="§ · Graph"
         title="Knowledge graph."

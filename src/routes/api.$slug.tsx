@@ -17,9 +17,9 @@ export const Route = createFileRoute("/api/$slug")({
     const a = loaderData?.a;
     return {
       meta: [
-        { title: a ? `${a.name} — Vaerox` : "API — Vaerox" },
+        { title: a ? `${a.name} — VÆRØX` : "API — VÆRØX" },
         { name: "description", content: (a?.summary ?? "").slice(0, 160) },
-        { property: "og:title", content: a?.name ?? "API — Vaerox" },
+        { property: "og:title", content: a?.name ?? "API — VÆRØX" },
         { property: "og:description", content: (a?.summary ?? "").slice(0, 160) },
       ],
     };
