@@ -8,7 +8,7 @@ Every document on VÆRØX must belong to (a) one of 9 real systems or (b) an exp
 
 ## Canonical roster (real, current)
 
-VESTRA · QuantEdge AI · MarketPulse · AEGIS OPS · LeadPulse · CloudCostIQ · Axiom · Supply Chain Digital Twin · PitWall AI
+VESTRA · Backtest Lab · MarketPulse · AEGIS OPS · LeadPulse · CloudCostIQ · Axiom · Supply Chain Digital Twin · PitWall AI
 
 ## Future-only roster
 
@@ -32,7 +32,7 @@ Already present for most. Ensure Orbit/Vigil are removed from all future lists t
 
 ### 3. Rewrite `src/lib/benchmarks-data.ts` (Engineering Validation)
 
-Point every record's `system` to a canonical slug. Rewrite records that referenced helix/atlas/orbit/signal-router to reference vestra/quantedge/marketpulse/etc. Keep validation-honest framing (Target, Prototype measured). For future systems, use "Design Target" terminology.
+Point every record's `system` to a canonical slug. Rewrite records that referenced helix/atlas/orbit/signal-router to reference vestra/backtest-lab/marketpulse/etc. Keep validation-honest framing (Target, Prototype measured). For future systems, use "Design Target" terminology.
 
 ### 4. Rewrite `src/lib/apis-data.ts`
 

@@ -108,7 +108,7 @@ function SearchPage() {
     () => [
       "VESTRA",
       "MarketPulse",
-      "QuantEdge",
+      "Backtest Lab",
       "AEGIS OPS",
       "LangGraph",
       "walk-forward",

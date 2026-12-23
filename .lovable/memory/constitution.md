@@ -30,7 +30,7 @@ Revenue, customers, funding, production deployments, infrastructure, metrics, la
 ## 6. Primary Engineering Systems (canonical roster)
 
 1. VESTRA — AI Wealth Operating System — Financial Systems
-2. QuantEdge AI — Quantitative Research Platform — Financial Systems
+2. Backtest Lab — Quantitative Research Platform — Financial Systems
 3. MarketPulse — Financial Intelligence Platform — Enterprise AI
 4. LeadPulse — Revenue Intelligence Platform — Enterprise AI
 5. CloudCostIQ — Enterprise FinOps Platform — Infrastructure

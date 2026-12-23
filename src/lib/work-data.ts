@@ -99,7 +99,7 @@ export const WORK_QUESTIONS: WorkQuestion[] = [
       "Documented methodology and limitations — nothing hidden.",
     ],
     relatedServices: ["financial-ai", "ml-systems", "backend-platforms"],
-    relatedProjects: ["vestra", "quantedge", "marketpulse"],
+    relatedProjects: ["vestra", "backtest-lab", "marketpulse"],
     industries: ["FinTech"],
   },
   {

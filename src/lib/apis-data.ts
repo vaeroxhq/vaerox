@@ -70,10 +70,10 @@ export const APIS: ApiSpec[] = [
     relatedAdrs: [],
   },
   {
-    slug: "quantedge-research",
+    slug: "backtest-lab-research",
     code: "API-02",
-    name: "QuantEdge Research API",
-    system: "quantedge",
+    name: "Backtest Lab Research API",
+    system: "backtest-lab",
     version: "v0.3",
     stability: "Internal",
     baseUrl: "https://api.local/qe/v0",
@@ -99,7 +99,7 @@ export const APIS: ApiSpec[] = [
         rateLimit: "Unmetered on local dev",
       },
     ],
-    relatedSystems: ["quantedge"],
+    relatedSystems: ["backtest-lab"],
     relatedAdrs: [],
   },
   {

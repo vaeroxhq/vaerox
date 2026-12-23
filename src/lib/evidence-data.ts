@@ -145,7 +145,7 @@ export const SYSTEM_EVIDENCE: Record<string, SystemEvidence> = {
       { label: "Prompt versions", value: "23" },
     ],
   },
-  quantedge: {
+  "backtest-lab": {
     loc: 22_800,
     files: 268,
     languages: [py, { name: "SQL", share: 0.11 }, { name: "Jupyter", share: 0.07 }],
@@ -156,8 +156,8 @@ export const SYSTEM_EVIDENCE: Record<string, SystemEvidence> = {
     repoAgeMonths: 10,
     architectureRevisions: 4,
     docsCoverage: 0.71,
-    adrRefs: ["quantedge-analytics-core"],
-    benchmarkRefs: ["quantedge-walkforward"],
+    adrRefs: ["backtest-lab-analytics-core"],
+    benchmarkRefs: ["backtest-lab-walkforward"],
     incidentRefs: [],
     tradeoffs: [
       {

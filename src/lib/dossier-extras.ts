@@ -40,7 +40,7 @@ export const DOSSIER_EXTRAS: Record<string, DossierExtras> = {
       "LangGraph earns its complexity once branch count crosses a threshold; below that it is overkill.",
     ],
   },
-  quantedge: {
+  "backtest-lab": {
     metricsOverride: {
       architectureVersion: "v1 · walk-forward runner",
       documentationCoverage: "ADRs · methodology notes · reproducibility manifest",

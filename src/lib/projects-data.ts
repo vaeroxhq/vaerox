@@ -37,8 +37,8 @@ export const PROJECTS: ProjectEntry[] = [
       "Portfolio ingestion, plan graph, and conversational agent prototype running end-to-end against synthetic accounts. Live account integrations planned; see the VESTRA page.",
   },
   {
-    slug: "quantedge",
-    name: "QuantEdge AI",
+    slug: "backtest-lab",
+    name: "Backtest Lab",
     description:
       "Quantitative research platform — walk-forward backtests, factor models, risk decomposition. Not a live trading engine.",
     stage: "Building",

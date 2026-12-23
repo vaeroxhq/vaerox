@@ -356,10 +356,10 @@ export const DOSSIERS: Record<string, ProjectDossier> = {
   },
 
   // ---------------------------------------------------------------------
-  quantedge: {
-    slug: "quantedge",
+  "backtest-lab": {
+    slug: "backtest-lab",
     summary: {
-      what: "QuantEdge AI is a reproducible quantitative research platform — walk-forward backtests, factor models, and risk decomposition over multi-year equity data.",
+      what: "Backtest Lab is a reproducible quantitative research platform — walk-forward backtests, factor models, and risk decomposition over multi-year equity data.",
       why: "Most retail quant tooling either hides methodology or ships silently biased evaluation (look-ahead, survivorship). Research demands explicit methodology and honest error bars.",
       maturity:
         "Building — walk-forward runner and factor library operational; strategy DSL iterating.",

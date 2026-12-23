@@ -212,7 +212,7 @@ export const HANDBOOK: HandbookSection[] = [
         rows: [
           { k: "VESTRA · plan-step P95 (target)", v: "≤ 800ms" },
           { k: "MarketPulse · classify P95 (target)", v: "≤ 600ms" },
-          { k: "QuantEdge · backtest step (target)", v: "≤ 250ms" },
+          { k: "Backtest Lab · backtest step (target)", v: "≤ 250ms" },
           { k: "CloudCostIQ · forecast render (target)", v: "≤ 400ms" },
           { k: "vaerox.dev · LCP", v: "≤ 1.2s" },
           { k: "vaerox.dev · JS on first paint", v: "0 KB" },
